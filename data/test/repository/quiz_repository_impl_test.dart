@@ -116,4 +116,24 @@ void main() {
 
     expect((await createRepository()).overview.session, isNull);
   });
+
+  test('starts without a session when the stored one is unreadable', () async {
+    for (final stored in ['not json', '[]', '{"id":1}']) {
+      SharedPreferences.setMockInitialValues({SharedPreferenceKeys.quizSession: stored});
+
+      expect((await createRepository()).overview, const QuizOverview());
+    }
+  });
+
+  test('skips unreadable attempts and keeps the others', () async {
+    await (await createRepository()).finishSession(attempt);
+    final preferences = await SharedPreferences.getInstance();
+    final stored = preferences.getStringList(SharedPreferenceKeys.quizAttempts)!;
+    await preferences.setStringList(
+      SharedPreferenceKeys.quizAttempts,
+      ['not json', ...stored, '{"number":2}'],
+    );
+
+    expect((await createRepository()).overview.attempts, [attempt]);
+  });
 }

@@ -12,5 +12,5 @@ class DataConfig extends Config {
   static final DataConfig _instance = DataConfig._();
 
   @override
-  Future<void> config() async => di.configureInjection();
+  Future<void> config() => di.configureInjection();
 }

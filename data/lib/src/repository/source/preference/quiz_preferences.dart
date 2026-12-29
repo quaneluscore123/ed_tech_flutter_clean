@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../data.dart';
 
 @LazySingleton()
-class QuizPreferences {
+class QuizPreferences with LogMixin {
   QuizPreferences(this._sharedPreference);
 
   final SharedPreferences _sharedPreference;
@@ -18,16 +18,15 @@ class QuizPreferences {
       return null;
     }
 
-    return PreferenceQuizSessionData.fromJson(json.decode(session) as Map<String, dynamic>);
+    return _decode(session, PreferenceQuizSessionData.fromJson);
   }
 
   List<PreferenceQuizAttemptData> get attempts {
     final attempts = _sharedPreference.getStringList(SharedPreferenceKeys.quizAttempts) ?? [];
 
     return attempts
-        .map((attempt) => PreferenceQuizAttemptData.fromJson(
-              json.decode(attempt) as Map<String, dynamic>,
-            ))
+        .map((attempt) => _decode(attempt, PreferenceQuizAttemptData.fromJson))
+        .nonNulls
         .toList();
   }
 
@@ -44,5 +43,15 @@ class QuizPreferences {
       SharedPreferenceKeys.quizAttempts,
       attempts.map(json.encode).toList(),
     );
+  }
+
+  T? _decode<T extends Object>(String source, T Function(Map<String, dynamic> json) fromJson) {
+    try {
+      return fromJson(json.decode(source) as Map<String, dynamic>);
+    } catch (e, stackTrace) {
+      logE('Skip unreadable quiz data', errorObject: e, stackTrace: stackTrace);
+
+      return null;
+    }
   }
 }
