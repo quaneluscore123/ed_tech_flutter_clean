@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
 import 'package:resources/resources.dart';
 import 'package:shared/shared.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../app.dart';
 
@@ -85,6 +86,8 @@ class _MyAppState extends BasePageState<MyApp, AppBloc> {
   List<PageRouteInfo> _mapRouteToPageRouteInfo() {
     return widget.initialResource.initialRoutes.map<PageRouteInfo>((e) {
       switch (e) {
+        case InitialAppRoute.study:
+          return const StudyHomeRoute();
         case InitialAppRoute.login:
           return const LoginRoute();
         case InitialAppRoute.main:

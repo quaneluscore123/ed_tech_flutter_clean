@@ -24,6 +24,8 @@ definitions:
           - make analyze_domain
           - echo "Run analyze shared"
           - make analyze_shared
+          - echo "Run analyze ui_kit"
+          - make analyze_ui_kit
           - echo "Run dart_code_metrics"
           - make dart_code_metrics
           # - echo "Run metrics_app"

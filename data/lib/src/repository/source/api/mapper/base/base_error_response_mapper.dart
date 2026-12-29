@@ -31,7 +31,7 @@ abstract class BaseErrorResponseMapper<T extends Object> {
     }
   }
 
-  ServerError map(dynamic errorResponse) {
+  ServerError map(Object? errorResponse) {
     try {
       if (errorResponse is! T) {
         throw RemoteException(

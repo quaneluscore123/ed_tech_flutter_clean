@@ -34,9 +34,8 @@ abstract class BaseSuccessResponseMapper<I extends Object, O extends Object> {
     };
   }
 
-  // ignore: avoid-dynamic
   O? map({
-    required dynamic response,
+    required Object? response,
     Decoder<I>? decoder,
   }) {
     assert(response != null);
@@ -49,9 +48,8 @@ abstract class BaseSuccessResponseMapper<I extends Object, O extends Object> {
     }
   }
 
-  // ignore: avoid-dynamic
   O? mapToDataModel({
-    required dynamic response,
+    required Object? response,
     Decoder<I>? decoder,
   });
 }

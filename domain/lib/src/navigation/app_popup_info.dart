@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared/shared.dart';
 
+import '../../domain.dart';
+
 part 'app_popup_info.freezed.dart';
 
 /// dialog, bottomsheet
@@ -17,4 +19,11 @@ class AppPopupInfo with _$AppPopupInfo {
   }) = _ErrorWithRetryDialog;
 
   const factory AppPopupInfo.requiredLoginDialog() = _RequiredLoginDialog;
+
+  const factory AppPopupInfo.quizQuestionList(QuizSession session) = _QuizQuestionList;
+
+  const factory AppPopupInfo.quizSubmitConfirmation(QuizSession session) =
+      _QuizSubmitConfirmation;
+
+  const factory AppPopupInfo.quizTimeUp(QuizAttempt attempt) = _QuizTimeUp;
 }

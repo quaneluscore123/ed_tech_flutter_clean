@@ -27,7 +27,7 @@ class AppNavigatorImpl extends AppNavigator with LogMixin {
   final AppRouter _appRouter;
   final BasePopupInfoMapper _appPopupInfoMapper;
   final BaseRouteInfoMapper _appRouteInfoMapper;
-  final _shownPopups = <AppPopupInfo, Completer<dynamic>>{};
+  final _shownPopups = <AppPopupInfo, Completer<Object?>>{};
 
   StackRouter? get _currentTabRouter =>
       tabsRouter?.stackRouterOfIndex(currentBottomTab);

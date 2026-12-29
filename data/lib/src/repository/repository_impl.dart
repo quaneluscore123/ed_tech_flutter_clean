@@ -95,8 +95,9 @@ class RepositoryImpl implements Repository {
       );
 
   @override
-  Future<void> forgotPassword(String email) =>
-      _appApiService.forgotPassword(email);
+  Future<void> forgotPassword(String email) {
+    return _appApiService.forgotPassword(email);
+  }
 
   @override
   Future<void> register({

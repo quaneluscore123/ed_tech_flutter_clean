@@ -26,7 +26,7 @@ extension ObjectUtils<T> on T? {
   }
 }
 
-T? safeCast<T>(dynamic value) {
+T? safeCast<T>(Object? value) {
   if (value is T) {
     return value;
   }

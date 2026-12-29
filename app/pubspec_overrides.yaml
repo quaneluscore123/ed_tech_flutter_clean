@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: data,domain,initializer,nals_lints,resources,shared
+# melos_managed_dependency_overrides: data,domain,initializer,nals_lints,resources,shared,ui_kit
 dependency_overrides:
   # analyzer: 6.11.0
   source_gen: ^4.0.0
@@ -15,3 +15,5 @@ dependency_overrides:
     path: ../resources
   shared:
     path: ../shared
+  ui_kit:
+    path: ../ui_kit

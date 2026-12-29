@@ -5,9 +5,8 @@ import '../../../../../../../data.dart';
 class ResultsJsonArrayResponseMapper<T extends Object>
     extends BaseSuccessResponseMapper<T, ResultsListResponse<T>> {
   @override
-  // ignore: avoid-dynamic
   ResultsListResponse<T>? mapToDataModel({
-    required dynamic response,
+    required Object? response,
     Decoder<T>? decoder,
   }) {
     return decoder != null && response is Map<String, dynamic>

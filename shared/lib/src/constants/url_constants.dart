@@ -11,6 +11,8 @@ class UrlConstants {
   static const firebaseStorageBaseUrl = 'https://firebasestorage.googleapis.com/';
   static const randomUserBaseUrl = 'https://randomuser.me/api/';
 
+  static const openTriviaBaseUrl = 'https://opentdb.com/';
+
   static const mockApiBaseUrl = 'https://api.jsonbin.io/';
 
   /// Path

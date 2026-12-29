@@ -97,8 +97,7 @@ class CustomLogInterceptor extends BaseInterceptor {
     handler.next(err);
   }
 
-  // ignore: avoid-dynamic
-  String _prettyResponse(dynamic data) {
+  String _prettyResponse(Object? data) {
     if (data is Map) {
       return Log.prettyJson(data as Map<String, dynamic>);
     }

@@ -9,4 +9,6 @@ class SharedPreferenceKeys {
   static const isFirstLogin = 'isFirstLogin';
   static const isFirstLaunchApp = 'isFirstLaunchApp';
   static const languageCode = 'languageCode';
+  static const quizSession = 'quizSession';
+  static const quizAttempts = 'quizAttempts';
 }

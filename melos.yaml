@@ -29,6 +29,10 @@ scripts:
     run: dart pub global run melos exec --fail-fast --scope="*shared*" --depends-on="build_runner" "flutter packages pub run build_runner build"
     description: build_runner build shared module.
 
+  build_ui_kit:
+    run: dart pub global run melos exec --fail-fast --scope="*ui_kit*" --depends-on="build_runner" "flutter packages pub run build_runner build"
+    description: build_runner build ui_kit module.
+
   # build runner watch
   watch_all:
     run: dart pub global run melos exec --depends-on="build_runner" "flutter packages pub run build_runner watch"
@@ -49,6 +53,10 @@ scripts:
   watch_shared:
     run: dart pub global run melos exec --fail-fast --scope="*shared*" --depends-on="build_runner" "flutter packages pub run build_runner watch"
     description: build_runner watch shared module.
+
+  watch_ui_kit:
+    run: dart pub global run melos exec --fail-fast --scope="*ui_kit*" --depends-on="build_runner" "flutter packages pub run build_runner watch"
+    description: build_runner watch ui_kit module.
 
   # build runner build --delete-conflicting-outputs
   force_build_all:
@@ -71,6 +79,10 @@ scripts:
     run: dart pub global run melos exec --fail-fast --scope="*shared*" --depends-on="build_runner" "flutter packages pub run build_runner build --delete-conflicting-outputs"
     description: build_runner build shared module.
 
+  force_build_ui_kit:
+    run: dart pub global run melos exec --fail-fast --scope="*ui_kit*" --depends-on="build_runner" "flutter packages pub run build_runner build --delete-conflicting-outputs"
+    description: build_runner build ui_kit module.
+
   # build runner watch --delete-conflicting-outputs
   force_watch_all:
     run: dart pub global run melos exec --depends-on="build_runner" "flutter packages pub run build_runner watch --delete-conflicting-outputs"
@@ -91,6 +103,10 @@ scripts:
   force_watch_shared:
     run: dart pub global run melos exec --fail-fast --scope="*shared*" --depends-on="build_runner" "flutter packages pub run build_runner watch --delete-conflicting-outputs"
     description: build_runner watch shared module.
+
+  force_watch_ui_kit:
+    run: dart pub global run melos exec --fail-fast --scope="*ui_kit*" --depends-on="build_runner" "flutter packages pub run build_runner watch --delete-conflicting-outputs"
+    description: build_runner watch ui_kit module.
 
   l10n:
     run: dart pub global run melos exec --fail-fast --scope="*resources*" --flutter -- flutter pub run intl_utils:generate
@@ -120,6 +136,10 @@ scripts:
     run: dart pub global run melos exec --fail-fast --scope="*shared*" "flutter test"
     description: Run test shared module.
 
+  test_ui_kit:
+    run: dart pub global run melos exec --fail-fast --scope="*ui_kit*" "flutter test"
+    description: Run test ui_kit module.
+
   format:
     run: melos exec --fail-fast --flutter -- "find . -name "*.dart" ! -name "*.g.dart" ! -name "*.freezed.dart" ! -name "*.gr.dart" ! -name "*.config.dart" ! -name "*.mocks.dart" ! -name "*.mapper.dart" ! -path '*/generated/*' ! -path '*/.dart_tool/*' | tr '\n' ' ' | xargs dart format --set-exit-if-changed -l 100"
     description: Run format.
@@ -143,6 +163,10 @@ scripts:
   metrics_shared:
     run: dart pub global run melos exec --scope="*shared*" --flutter -- "flutter pub run dart_code_metrics:metrics analyze lib"
     description: Run metrics shared.
+
+  metrics_ui_kit:
+    run: dart pub global run melos exec --scope="*ui_kit*" --flutter -- "flutter pub run dart_code_metrics:metrics analyze lib"
+    description: Run metrics ui_kit.
     
   analyze:
     run: dart pub global run melos exec --flutter -- "flutter analyze --no-pub --suppress-analytics"
@@ -163,6 +187,10 @@ scripts:
   analyze_shared:
     run: dart pub global run melos exec --scope="*shared*" --flutter -- "flutter analyze --no-pub --suppress-analytics"
     description: Run analyze shared.
+
+  analyze_ui_kit:
+    run: dart pub global run melos exec --scope="*ui_kit*" --flutter -- "flutter analyze --no-pub --suppress-analytics"
+    description: Run analyze ui_kit.
 
   lint:
     run: dart pub global run melos run analyze && dart pub global run melos run metrics
@@ -195,6 +223,10 @@ scripts:
   pub_get_shared:
     run: dart pub global run melos exec --fail-fast --scope="*shared*" "flutter pub get"
     description: pub get shared module.
+
+  pub_get_ui_kit:
+    run: dart pub global run melos exec --fail-fast --scope="*ui_kit*" "flutter pub get"
+    description: pub get ui_kit module.
 
   check_unused_l10n_app:
     run: dart pub global run melos exec --fail-fast --scope="*app*" "flutter pub run dart_code_metrics:metrics check-unused-l10n lib -p ^S$"

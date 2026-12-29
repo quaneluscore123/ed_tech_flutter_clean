@@ -49,13 +49,14 @@ class RestApiClient {
         ),
       );
 
-      if (response.data == null) {
+      final Object? data = response.data;
+      if (data == null) {
         return null;
       }
 
       return BaseSuccessResponseMapper<D, T>.fromType(
         successResponseMapperType ?? this.successResponseMapperType,
-      ).map(response: response.data, decoder: decoder);
+      ).map(response: data, decoder: decoder);
     } catch (error) {
       throw DioExceptionMapper(
         BaseErrorResponseMapper.fromType(

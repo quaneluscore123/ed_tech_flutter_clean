@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
 
 import '../../../../data.dart';
 
@@ -24,7 +25,7 @@ class AppApiService {
         'email': email,
         'password': password,
       },
-      decoder: (json) => ApiAuthResponseData.fromJson(json as Map<String, dynamic>),
+      decoder: jsonObjectDecoder(ApiAuthResponseData.fromJson),
     );
   }
 
@@ -51,7 +52,7 @@ class AppApiService {
         'password': password,
         'password_confirmation': password,
       },
-      decoder: (json) => ApiAuthResponseData.fromJson(json as Map<String, dynamic>),
+      decoder: jsonObjectDecoder(ApiAuthResponseData.fromJson),
     );
   }
 
@@ -87,7 +88,7 @@ class AppApiService {
       method: RestMethod.get,
       path: '/v1/me',
       successResponseMapperType: SuccessResponseMapperType.jsonObject,
-      decoder: (json) => ApiUserData.fromJson(json as Map<String, dynamic>),
+      decoder: jsonObjectDecoder(ApiUserData.fromJson),
     );
   }
 
@@ -103,7 +104,7 @@ class AppApiService {
         'results': limit,
       },
       successResponseMapperType: SuccessResponseMapperType.resultsJsonArray,
-      decoder: (json) => ApiUserData.fromJson(json as Map<String, dynamic>),
+      decoder: jsonObjectDecoder(ApiUserData.fromJson),
     );
   }
 }

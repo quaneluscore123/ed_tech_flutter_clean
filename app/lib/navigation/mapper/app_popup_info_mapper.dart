@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:injectable/injectable.dart';
 import 'package:resources/resources.dart';
 import 'package:shared/shared.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../app.dart';
 
@@ -54,6 +55,12 @@ class AppPopupInfoMapper extends BasePopupInfoMapper {
             }),
           ),
         ],
+      ),
+      quizQuestionList: (session) => QuizQuestionListSheet(session: session),
+      quizSubmitConfirmation: (session) => QuizSubmitSheet(session: session),
+      quizTimeUp: (attempt) => QuizTimeUpDialog(
+        attempt: attempt,
+        onPressed: Func0(() => navigator.pop(useRootNavigator: true)),
       ),
     );
   }

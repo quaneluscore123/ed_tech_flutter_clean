@@ -8,7 +8,7 @@ import '../../../../../data.dart';
 class DioExceptionMapper extends ExceptionMapper<RemoteException> {
   DioExceptionMapper(this._errorResponseMapper);
 
-  final BaseErrorResponseMapper<dynamic> _errorResponseMapper;
+  final BaseErrorResponseMapper<Object> _errorResponseMapper;
 
   @override
   RemoteException map(Object? exception) {
@@ -32,8 +32,9 @@ class DioExceptionMapper extends ExceptionMapper<RemoteException> {
           final httpErrorCode = exception.response?.statusCode ?? -1;
 
           /// server-defined error
-          if (exception.response?.data != null) {
-            final serverError = _errorResponseMapper.map(exception.response!.data!);
+          final Object? data = exception.response?.data;
+          if (data != null) {
+            final serverError = _errorResponseMapper.map(data);
 
             return RemoteException(
               kind: RemoteExceptionKind.serverDefined,

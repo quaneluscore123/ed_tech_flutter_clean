@@ -44,6 +44,9 @@ test_data:
 test_shared:
 	@melos run test_shared
 
+test_ui_kit:
+	@melos run test_ui_kit
+
 clean:
 	@melos clean
 
@@ -68,6 +71,9 @@ analyze_domain:
 analyze_shared:
 	@melos run analyze_shared
 
+analyze_ui_kit:
+	@melos run analyze_ui_kit
+
 lint:
 	@melos run lint
 
@@ -85,6 +91,9 @@ metrics_domain:
 
 metrics_shared:
 	@melos run metrics_shared
+
+metrics_ui_kit:
+	@melos run metrics_ui_kit
 
 format_lint:
 	@melos run format_lint
@@ -110,6 +119,8 @@ build_data:
 	@melos run build_data
 build_shared:
 	@melos run build_shared
+build_ui_kit:
+	@melos run build_ui_kit
 force_build_all:
 	@melos run force_build_all
 force_build_app:
@@ -120,6 +131,8 @@ force_build_data:
 	@melos run force_build_data
 force_build_shared:
 	@melos run force_build_shared
+force_build_ui_kit:
+	@melos run force_build_ui_kit
 watch_all:
 	@melos run watch_all
 watch_app:
@@ -130,6 +143,8 @@ watch_data:
 	@melos run watch_data
 watch_shared:
 	@melos run watch_shared
+watch_ui_kit:
+	@melos run watch_ui_kit
 force_watch_all:
 	@melos run force_watch_all
 force_watch_app:
@@ -140,6 +155,9 @@ force_watch_data:
 	@melos run force_watch_data
 force_watch_shared:
 	@melos run force_watch_shared
+
+force_watch_ui_kit:
+	@melos run force_watch_ui_kit
 
 run_dev:
 	cd tools && $(BUILD_CMD) develop run
@@ -209,6 +227,9 @@ pub_get_app:
 	@melos run pub_get_app
 pub_get_shared:
 	@melos run pub_get_shared
+
+pub_get_ui_kit:
+	@melos run pub_get_ui_kit
 
 dart_code_metrics:
 	$(METRICS_CMD)

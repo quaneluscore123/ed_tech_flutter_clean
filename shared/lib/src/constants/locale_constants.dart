@@ -3,5 +3,6 @@ class LocaleConstants {
 
   static const en = 'en';
   static const ja = 'ja';
+  static const vi = 'vi';
   static const defaultLocale = 'en';
 }
