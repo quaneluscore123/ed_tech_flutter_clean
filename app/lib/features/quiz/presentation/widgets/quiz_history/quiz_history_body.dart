@@ -15,53 +15,61 @@ class QuizHistoryBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppPageBody(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppSpacing.vertical(Dimens.d10.responsive()),
-          if (attempts.isEmpty)
-            AppMessageCard(text: S.current.noAttempts)
-          else ...[
-            QuizProgressChart(
-              attempts: attempts
-                  .take(QuizConstants.chartAttemptCount)
-                  .toList(growable: false)
-                  .reversed
-                  .toList(growable: false),
-            ),
-            AppSpacing.vertical(Dimens.d25.responsive()),
-            Row(
-              children: [
-                Expanded(child: AppSectionTitle(text: S.current.submittedQuizzes)),
-                Text(
-                  S.current.attemptCount(attempts.length),
-                  style: AppTextStyles.study(
-                    size: Dimens.d14.responsive(),
-                    color: AppColors.current.studyMuted,
-                  ),
+      child: AppMargin(
+        top: Dimens.d10.responsive(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (attempts.isEmpty)
+              AppMessageCard(text: S.current.noAttempts)
+            else ...[
+              AppMargin(
+                bottom: Dimens.d25.responsive(),
+                child: QuizProgressChart(
+                  attempts: attempts
+                      .take(QuizConstants.chartAttemptCount)
+                      .toList(growable: false)
+                      .reversed
+                      .toList(growable: false),
                 ),
-              ],
-            ),
-            AppSpacing.vertical(Dimens.d15.responsive()),
-          ],
-          for (final attempt in attempts)
-            Padding(
-              padding: EdgeInsets.only(bottom: Dimens.d9.responsive()),
-              child: QuizAttemptTile(
-                attempt: attempt,
-                onPressed: () => onAttemptPressed(attempt),
+              ),
+              AppMargin(
+                bottom: Dimens.d15.responsive(),
+                child: Row(
+                  children: [
+                    Expanded(child: AppSectionTitle(text: S.current.submittedQuizzes)),
+                    Text(
+                      S.current.attemptCount(attempts.length),
+                      style: AppTextStyles.base(
+                        size: Dimens.d14.responsive(),
+                        color: AppColors.current.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            for (final attempt in attempts)
+              AppMargin(
+                bottom: Dimens.d9.responsive(),
+                child: QuizAttemptTile(
+                  attempt: attempt,
+                  onPressed: () => onAttemptPressed(attempt),
+                ),
+              ),
+            AppMargin(
+              top: Dimens.d14.responsive(),
+              child: Text(
+                S.current.questionSource,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.base(
+                  size: Dimens.d13.responsive(),
+                  color: AppColors.current.textMuted,
+                ),
               ),
             ),
-          AppSpacing.vertical(Dimens.d14.responsive()),
-          Text(
-            S.current.questionSource,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.study(
-              size: Dimens.d13.responsive(),
-              color: AppColors.current.studyMuted,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

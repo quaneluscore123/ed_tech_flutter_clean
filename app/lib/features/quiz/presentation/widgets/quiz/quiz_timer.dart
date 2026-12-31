@@ -12,28 +12,30 @@ class QuizTimer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.current;
-    final color = isLowTime ? colors.studyDanger : colors.studyPrimary;
+    final color = isLowTime ? colors.danger : colors.primary;
 
     return Container(
       width: Dimens.d110.responsive(),
       height: Dimens.d42.responsive(),
       decoration: ShapeDecoration(
-        color: isLowTime ? colors.studyDangerSoft : colors.studyPrimarySoft,
+        color: isLowTime ? colors.dangerSoft : colors.primarySoft,
         shape: const StadiumBorder(),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AppIcon(
-            type: AppIconType.clock,
-            size: Dimens.d22.responsive(),
-            color: color,
-            strokeWidth: 1.8,
+          AppMargin(
+            right: Dimens.d7.responsive(),
+            child: AppIcon(
+              type: AppIconType.clock,
+              size: Dimens.d22.responsive(),
+              color: color,
+              strokeWidth: 1.8,
+            ),
           ),
-          AppSpacing.horizontal(Dimens.d7.responsive()),
           Text(
             QuizFormat.clock(remainingSeconds),
-            style: AppTextStyles.study(
+            style: AppTextStyles.base(
               size: Dimens.d19.responsive(),
               weight: FontWeight.w700,
               color: color,

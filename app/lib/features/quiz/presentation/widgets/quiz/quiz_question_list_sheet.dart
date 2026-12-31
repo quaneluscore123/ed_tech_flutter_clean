@@ -22,52 +22,58 @@ class QuizQuestionListSheet extends StatelessWidget {
       ),
       child: Column(
         children: [
-          AppSpacing.vertical(Dimens.d14.responsive()),
-          Row(
-            children: [
-              Expanded(
-                child: Wrap(
-                  spacing: Dimens.d28.responsive(),
-                  runSpacing: Dimens.d8.responsive(),
-                  children: [
-                    QuizLegend(
-                      color: colors.studyPrimary,
-                      text: S.current.legendAnswered(session.answeredCount),
-                    ),
-                    QuizLegend(
-                      color: colors.studyTrack,
-                      text: S.current.legendBlank(session.blankCount),
-                    ),
-                    QuizLegend(
-                      color: colors.studyFlag,
-                      text: S.current.legendFlagged(session.flaggedIndexes.length),
-                    ),
-                  ],
+          AppMargin(
+            top: Dimens.d14.responsive(),
+            bottom: Dimens.d23.responsive(),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: Dimens.d28.responsive(),
+                    runSpacing: Dimens.d8.responsive(),
+                    children: [
+                      AppLegend(
+                        color: colors.primary,
+                        text: S.current.legendAnswered(session.answeredCount),
+                      ),
+                      AppLegend(
+                        color: colors.track,
+                        text: S.current.legendBlank(session.blankCount),
+                      ),
+                      AppLegend(
+                        color: colors.highlight,
+                        text: S.current.legendFlagged(session.flaggedIndexes.length),
+                      ),
+                    ],
+                  ),
                 ),
+              ],
+            ),
+          ),
+          AppMargin(
+            bottom: Dimens.d38.responsive(),
+            child: QuizQuestionGrid(
+              itemCount: session.questions.length,
+              itemBuilder: (context, index) => _QuestionCell(
+                number: index + 1,
+                isAnswered: session.answers[index] != null,
+                isCurrent: index == session.currentIndex,
+                isFlagged: session.flaggedIndexes.contains(index),
+                onPressed: () => Navigator.of(context).pop(QuizSheetQuestionSelected(index)),
               ),
-            ],
-          ),
-          AppSpacing.vertical(Dimens.d23.responsive()),
-          QuizQuestionGrid(
-            itemCount: session.questions.length,
-            itemBuilder: (context, index) => _QuestionCell(
-              number: index + 1,
-              isAnswered: session.answers[index] != null,
-              isCurrent: index == session.currentIndex,
-              isFlagged: session.flaggedIndexes.contains(index),
-              onPressed: () => Navigator.of(context).pop(QuizSheetQuestionSelected(index)),
             ),
           ),
-          AppSpacing.vertical(Dimens.d38.responsive()),
-          Text(
-            S.current.selectQuestionHint,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.study(
-              size: Dimens.d14.responsive(),
-              color: colors.studyMuted,
+          AppMargin(
+            bottom: Dimens.d47.responsive(),
+            child: Text(
+              S.current.selectQuestionHint,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.base(
+                size: Dimens.d14.responsive(),
+                color: colors.textMuted,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d47.responsive()),
         ],
       ),
     );
@@ -100,10 +106,10 @@ class _QuestionCell extends StatelessWidget {
         onTap: onPressed,
         child: Container(
           decoration: BoxDecoration(
-            color: isAnswered ? colors.studyPrimary : colors.studyBackground,
+            color: isAnswered ? colors.primary : colors.background,
             borderRadius: BorderRadius.circular(Dimens.d14.responsive()),
             border: Border.all(
-              color: isCurrent ? colors.studyInk : colors.studyBorder,
+              color: isCurrent ? colors.text : colors.border,
               width: isCurrent ? 3 : 1,
             ),
           ),
@@ -112,10 +118,10 @@ class _QuestionCell extends StatelessWidget {
               Center(
                 child: Text(
                   '$number',
-                  style: AppTextStyles.study(
+                  style: AppTextStyles.base(
                     size: Dimens.d17.responsive(),
                     weight: FontWeight.w700,
-                    color: isAnswered ? colors.studySurface : colors.studyInk,
+                    color: isAnswered ? colors.surface : colors.text,
                   ),
                 ),
               ),

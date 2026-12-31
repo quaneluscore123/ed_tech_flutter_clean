@@ -31,8 +31,8 @@ class QuizResultBody extends StatelessWidget {
             onPressed: onReviewPressed,
           ),
           if (attempt.incorrectIndexes.isNotEmpty)
-            Padding(
-              padding: EdgeInsets.only(top: Dimens.d15.responsive()),
+            AppMargin(
+              top: Dimens.d15.responsive(),
               child: AppButton(
                 text: S.current.practiceIncorrect(attempt.incorrectIndexes.length),
                 onPressed: onPracticePressed,
@@ -43,29 +43,37 @@ class QuizResultBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppSpacing.vertical(Dimens.d7.responsive()),
-          QuizResultHero(attempt: attempt),
-          AppSpacing.vertical(Dimens.d19.responsive()),
-          QuizResultStats(attempt: attempt),
-          AppSpacing.vertical(Dimens.d24.responsive()),
-          AppSectionTitle(text: S.current.questionDetails),
-          AppSpacing.vertical(Dimens.d14.responsive()),
-          QuizQuestionGrid(
-            itemCount: attempt.total,
-            itemBuilder: (context, index) => QuizResultCell(
-              number: index + 1,
-              status: attempt.statusAt(index),
-              onPressed: () => onQuestionPressed(index),
+          AppMargin(
+            top: Dimens.d7.responsive(),
+            bottom: Dimens.d19.responsive(),
+            child: QuizResultHero(attempt: attempt),
+          ),
+          AppMargin(
+            bottom: Dimens.d24.responsive(),
+            child: QuizResultStats(attempt: attempt),
+          ),
+          AppMargin(
+            bottom: Dimens.d14.responsive(),
+            child: AppSectionTitle(text: S.current.questionDetails),
+          ),
+          AppMargin(
+            bottom: Dimens.d23.responsive(),
+            child: QuizQuestionGrid(
+              itemCount: attempt.total,
+              itemBuilder: (context, index) => QuizResultCell(
+                number: index + 1,
+                status: attempt.statusAt(index),
+                onPressed: () => onQuestionPressed(index),
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d23.responsive()),
           Center(
             child: Text(
               S.current.selectToReview,
               textAlign: TextAlign.center,
-              style: AppTextStyles.study(
+              style: AppTextStyles.base(
                 size: Dimens.d14.responsive(),
-                color: AppColors.current.studyMuted,
+                color: AppColors.current.textMuted,
               ),
             ),
           ),

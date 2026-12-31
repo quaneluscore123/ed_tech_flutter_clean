@@ -20,79 +20,86 @@ class QuizResultHero extends StatelessWidget {
       height: Dimens.d173.responsive(),
       padding: EdgeInsets.only(left: Dimens.d24.responsive(), right: Dimens.d16.responsive()),
       decoration: BoxDecoration(
-        color: colors.studyResultHero,
+        color: colors.primaryDeep,
         borderRadius: BorderRadius.circular(Dimens.d20.responsive()),
       ),
       child: Row(
         children: [
-          CustomPaint(
-            painter: _ScoreRingPainter(
-              progress: attempt.correctCount / attempt.total,
-              color: colors.studyRing,
-              trackColor: colors.studyRingTrack,
-              strokeWidth: Dimens.d11.responsive(),
-            ),
-            child: SizedBox(
-              width: Dimens.d128.responsive(),
-              height: Dimens.d128.responsive(),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppSpacing.vertical(Dimens.d10.responsive()),
-                  Text(
-                    '${attempt.correctCount}/${attempt.total}',
-                    style: AppTextStyles.study(
-                      size: Dimens.d30.responsive(),
-                      weight: FontWeight.w700,
-                      color: colors.studySurface,
-                      height: 1.2,
+          AppMargin(
+            right: Dimens.d24.responsive(),
+            child: CustomPaint(
+              painter: _ScoreRingPainter(
+                progress: attempt.correctCount / attempt.total,
+                color: colors.accent,
+                trackColor: colors.accentTrack,
+                strokeWidth: Dimens.d11.responsive(),
+              ),
+              child: SizedBox(
+                width: Dimens.d128.responsive(),
+                height: Dimens.d128.responsive(),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AppMargin(
+                      top: Dimens.d10.responsive(),
+                      bottom: Dimens.d2.responsive(),
+                      child: Text(
+                        '${attempt.correctCount}/${attempt.total}',
+                        style: AppTextStyles.base(
+                          size: Dimens.d30.responsive(),
+                          weight: FontWeight.w700,
+                          color: colors.surface,
+                          height: 1.2,
+                        ),
+                      ),
                     ),
-                  ),
-                  AppSpacing.vertical(Dimens.d2.responsive()),
-                  Text(
-                    S.current.points,
-                    style: AppTextStyles.study(
-                      size: Dimens.d13.responsive(),
-                      color: colors.studyHeroLabel,
+                    Text(
+                      S.current.points,
+                      style: AppTextStyles.base(
+                        size: Dimens.d13.responsive(),
+                        color: colors.onPrimaryMuted,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-          AppSpacing.horizontal(Dimens.d24.responsive()),
           Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: Dimens.d30.responsive()),
+            child: AppMargin(
+              bottom: Dimens.d30.responsive(),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AppPill(
-                    text: attempt.isPassed ? S.current.passed : S.current.notPassed,
-                    minWidth: Dimens.d74.responsive(),
-                    backgroundColor:
-                        attempt.isPassed ? colors.studySuccessSoft : colors.studyDangerSoft,
-                    textColor: attempt.isPassed ? colors.studySuccess : colors.studyDanger,
-                  ),
-                  AppSpacing.vertical(Dimens.d11.responsive()),
-                  Text(
-                    S.current.subjectInformatics,
-                    style: AppTextStyles.study(
-                      size: Dimens.d21.responsive(),
-                      weight: FontWeight.w700,
-                      color: colors.studySurface,
+                  AppMargin(
+                    bottom: Dimens.d11.responsive(),
+                    child: AppPill(
+                      text: attempt.isPassed ? S.current.passed : S.current.notPassed,
+                      minWidth: Dimens.d74.responsive(),
+                      backgroundColor: attempt.isPassed ? colors.successSoft : colors.dangerSoft,
+                      textColor: attempt.isPassed ? colors.success : colors.danger,
                     ),
                   ),
-                  AppSpacing.vertical(Dimens.d6.responsive()),
+                  AppMargin(
+                    bottom: Dimens.d6.responsive(),
+                    child: Text(
+                      S.current.subjectInformatics,
+                      style: AppTextStyles.base(
+                        size: Dimens.d21.responsive(),
+                        weight: FontWeight.w700,
+                        color: colors.surface,
+                      ),
+                    ),
+                  ),
                   Text(
                     S.current.attemptTitle(
                       attempt.number,
                       QuizFormat.clock(attempt.durationInSeconds),
                     ),
-                    style: AppTextStyles.study(
+                    style: AppTextStyles.base(
                       size: Dimens.d15.responsive(),
-                      color: colors.studyHeroLabel,
+                      color: colors.onPrimaryMuted,
                     ),
                   ),
                 ],

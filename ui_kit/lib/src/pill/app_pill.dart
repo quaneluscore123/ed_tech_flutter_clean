@@ -31,7 +31,7 @@ class AppPill extends StatelessWidget {
           widthFactor: 1,
           child: Text(
             text,
-            style: AppTextStyles.study(
+            style: AppTextStyles.base(
               size: Dimens.d13.responsive(),
               weight: FontWeight.w700,
               color: textColor,

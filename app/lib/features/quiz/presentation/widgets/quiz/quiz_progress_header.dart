@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:resources/resources.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../../app.dart';
-
 class QuizProgressHeader extends StatelessWidget {
   const QuizProgressHeader({required this.session, required this.onQuestionListPressed, super.key});
 
@@ -15,24 +13,26 @@ class QuizProgressHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AppSpacing.vertical(Dimens.d2.responsive()),
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                S.current.answeredOfTotal(session.answeredCount, session.questions.length),
-                style: AppTextStyles.study(
-                  size: Dimens.d14.responsive(),
-                  weight: FontWeight.w700,
-                  color: AppColors.current.studyMuted,
+        AppMargin(
+          top: Dimens.d2.responsive(),
+          bottom: Dimens.d3.responsive(),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  S.current.answeredOfTotal(session.answeredCount, session.questions.length),
+                  style: AppTextStyles.base(
+                    size: Dimens.d14.responsive(),
+                    weight: FontWeight.w700,
+                    color: AppColors.current.textMuted,
+                  ),
                 ),
               ),
-            ),
-            AppLink(text: S.current.questionList, onPressed: onQuestionListPressed),
-          ],
+              AppLink(text: S.current.questionList, onPressed: onQuestionListPressed),
+            ],
+          ),
         ),
-        AppSpacing.vertical(Dimens.d3.responsive()),
-        QuizSegmentedProgress(
+        AppSegmentedProgress(
           segments: session.answers.map((answer) => answer != null).toList(growable: false),
         ),
       ],

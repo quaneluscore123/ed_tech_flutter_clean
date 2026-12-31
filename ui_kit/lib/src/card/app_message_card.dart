@@ -17,9 +17,9 @@ class AppMessageCard extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: AppTextStyles.study(
+        style: AppTextStyles.base(
           size: Dimens.d15.responsive(),
-          color: AppColors.current.studyMuted,
+          color: AppColors.current.textMuted,
         ),
       ),
     );

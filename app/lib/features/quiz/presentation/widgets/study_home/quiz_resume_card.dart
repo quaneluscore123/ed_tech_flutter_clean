@@ -19,60 +19,70 @@ class QuizResumeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              AppPill(
-                text: S.current.inProgress,
-                minWidth: Dimens.d112.responsive(),
-                backgroundColor: colors.studyWarningSoft,
-                textColor: colors.studyWarning,
-              ),
-              Text(
-                QuizFormat.clock(remainingSeconds),
-                style: AppTextStyles.study(
-                  size: Dimens.d22.responsive(),
-                  weight: FontWeight.w700,
-                  color: colors.studyPrimary,
+          AppMargin(
+            bottom: Dimens.d11.responsive(),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                AppPill(
+                  text: S.current.inProgress,
+                  minWidth: Dimens.d112.responsive(),
+                  backgroundColor: colors.warningSoft,
+                  textColor: colors.warning,
                 ),
+                Text(
+                  QuizFormat.clock(remainingSeconds),
+                  style: AppTextStyles.base(
+                    size: Dimens.d22.responsive(),
+                    weight: FontWeight.w700,
+                    color: colors.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AppMargin(
+            bottom: Dimens.d8.responsive(),
+            child: Text(
+              S.current.youAreAtQuestion(session.currentIndex + 1),
+              style: AppTextStyles.base(
+                size: Dimens.d21.responsive(),
+                weight: FontWeight.w700,
               ),
-            ],
-          ),
-          AppSpacing.vertical(Dimens.d11.responsive()),
-          Text(
-            S.current.youAreAtQuestion(session.currentIndex + 1),
-            style: AppTextStyles.study(
-              size: Dimens.d21.responsive(),
-              weight: FontWeight.w700,
             ),
           ),
-          AppSpacing.vertical(Dimens.d8.responsive()),
-          Text(
-            S.current.answeredOfTotalQuestions(session.answeredCount, session.questions.length),
-            style: AppTextStyles.study(
-              size: Dimens.d15.responsive(),
-              color: colors.studyMuted,
+          AppMargin(
+            bottom: Dimens.d13.responsive(),
+            child: Text(
+              S.current.answeredOfTotalQuestions(session.answeredCount, session.questions.length),
+              style: AppTextStyles.base(
+                size: Dimens.d15.responsive(),
+                color: colors.textMuted,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d13.responsive()),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(Dimens.d4.responsive()),
-            child: LinearProgressIndicator(
-              value: session.answeredCount / session.questions.length,
-              minHeight: Dimens.d8.responsive(),
-              color: colors.studyPrimary,
-              backgroundColor: colors.studyTrack,
+          AppMargin(
+            bottom: Dimens.d24.responsive(),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Dimens.d4.responsive()),
+              child: LinearProgressIndicator(
+                value: session.answeredCount / session.questions.length,
+                minHeight: Dimens.d8.responsive(),
+                color: colors.primary,
+                backgroundColor: colors.track,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d24.responsive()),
-          Text(
-            S.current.timeKeepsRunning,
-            style: AppTextStyles.study(
-              size: Dimens.d14.responsive(),
-              color: colors.studyMuted,
+          AppMargin(
+            bottom: Dimens.d10.responsive(),
+            child: Text(
+              S.current.timeKeepsRunning,
+              style: AppTextStyles.base(
+                size: Dimens.d14.responsive(),
+                color: colors.textMuted,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d10.responsive()),
         ],
       ),
     );

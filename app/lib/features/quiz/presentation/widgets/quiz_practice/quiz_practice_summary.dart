@@ -19,8 +19,8 @@ class QuizPracticeSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.current;
 
-    return Padding(
-      padding: EdgeInsets.only(top: Dimens.d10.responsive()),
+    return AppMargin(
+      top: Dimens.d10.responsive(),
       child: AppCard(
         padding: EdgeInsets.symmetric(
           horizontal: Dimens.d18.responsive(),
@@ -28,36 +28,42 @@ class QuizPracticeSummary extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(
-              S.current.practiceFinished,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.study(
-                size: Dimens.d20.responsive(),
-                weight: FontWeight.w700,
+            AppMargin(
+              bottom: Dimens.d18.responsive(),
+              child: Text(
+                S.current.practiceFinished,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.base(
+                  size: Dimens.d20.responsive(),
+                  weight: FontWeight.w700,
+                ),
               ),
             ),
-            AppSpacing.vertical(Dimens.d18.responsive()),
-            Text(
-              '$correctCount/$total',
-              style: AppTextStyles.study(
-                size: Dimens.d44.responsive(),
-                weight: FontWeight.w700,
-                color: colors.studyPrimary,
+            AppMargin(
+              bottom: Dimens.d6.responsive(),
+              child: Text(
+                '$correctCount/$total',
+                style: AppTextStyles.base(
+                  size: Dimens.d44.responsive(),
+                  weight: FontWeight.w700,
+                  color: colors.primary,
+                ),
               ),
             ),
-            AppSpacing.vertical(Dimens.d6.responsive()),
-            Text(
-              S.current.practiceCorrectSummary,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.study(size: Dimens.d15.responsive()),
+            AppMargin(
+              bottom: Dimens.d18.responsive(),
+              child: Text(
+                S.current.practiceCorrectSummary,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.base(size: Dimens.d15.responsive()),
+              ),
             ),
-            AppSpacing.vertical(Dimens.d18.responsive()),
             Text(
               S.current.originalScoreKept(attempt.correctCount, attempt.total),
               textAlign: TextAlign.center,
-              style: AppTextStyles.study(
+              style: AppTextStyles.base(
                 size: Dimens.d14.responsive(),
-                color: colors.studyMuted,
+                color: colors.textMuted,
               ),
             ),
           ],

@@ -21,7 +21,7 @@ class QuizQuestionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             S.current.questionOfTotal(session.currentIndex + 1, session.questions.length),
-            style: AppTextStyles.study(
+            style: AppTextStyles.base(
               size: Dimens.d18.responsive(),
               weight: FontWeight.w700,
             ),
@@ -39,18 +39,20 @@ class QuizQuestionHeader extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Assets.images.saveIcon.svg(
-                    height: Dimens.d20.responsive(),
-                    colorFilter:
-                        isFlagged ? null : ColorFilter.mode(colors.studyRadio, BlendMode.srcIn),
+                  AppMargin(
+                    right: Dimens.d5.responsive(),
+                    child: Assets.images.saveIcon.svg(
+                      height: Dimens.d20.responsive(),
+                      colorFilter:
+                          isFlagged ? null : ColorFilter.mode(colors.outline, BlendMode.srcIn),
+                    ),
                   ),
-                  AppSpacing.horizontal(Dimens.d5.responsive()),
                   Text(
                     isFlagged ? S.current.flagged : S.current.flag,
-                    style: AppTextStyles.study(
+                    style: AppTextStyles.base(
                       size: Dimens.d14.responsive(),
                       weight: FontWeight.w700,
-                      color: isFlagged ? colors.studyWarning : colors.studyMuted,
+                      color: isFlagged ? colors.warning : colors.textMuted,
                     ),
                   ),
                 ],

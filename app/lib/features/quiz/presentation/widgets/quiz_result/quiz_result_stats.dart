@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:resources/resources.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../../app.dart';
-
 class QuizResultStats extends StatelessWidget {
   const QuizResultStats({required this.attempt, super.key});
 
@@ -15,31 +13,30 @@ class QuizResultStats extends StatelessWidget {
     final colors = AppColors.current;
 
     return Row(
+      spacing: Dimens.d10.responsive(),
       children: [
         Expanded(
-          child: QuizStatCard(
+          child: AppStatCard(
             value: attempt.correctCount,
             label: S.current.correct,
-            color: colors.studySuccess,
-            backgroundColor: colors.studySuccessSoft,
+            color: colors.success,
+            backgroundColor: colors.successSoft,
           ),
         ),
-        AppSpacing.horizontal(Dimens.d10.responsive()),
         Expanded(
-          child: QuizStatCard(
+          child: AppStatCard(
             value: attempt.wrongCount,
             label: S.current.wrong,
-            color: colors.studyDanger,
-            backgroundColor: colors.studyDangerSoft,
+            color: colors.danger,
+            backgroundColor: colors.dangerSoft,
           ),
         ),
-        AppSpacing.horizontal(Dimens.d10.responsive()),
         Expanded(
-          child: QuizStatCard(
+          child: AppStatCard(
             value: attempt.blankCount,
             label: S.current.skipped,
-            color: colors.studyMuted,
-            backgroundColor: colors.studySurface,
+            color: colors.textMuted,
+            backgroundColor: colors.surface,
           ),
         ),
       ],

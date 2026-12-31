@@ -16,7 +16,7 @@ class SubjectHero extends StatelessWidget {
       width: double.infinity,
       height: Dimens.d190.responsive(),
       decoration: BoxDecoration(
-        color: colors.studyPrimary,
+        color: colors.primary,
         borderRadius: BorderRadius.circular(Dimens.d24.responsive()),
       ),
       child: Stack(
@@ -30,50 +30,53 @@ class SubjectHero extends StatelessWidget {
               filterQuality: FilterQuality.high,
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              Dimens.d20.responsive(),
-              Dimens.d27.responsive(),
-              Dimens.d145.responsive(),
-              0,
-            ),
+          AppMargin(
+            left: Dimens.d20.responsive(),
+            top: Dimens.d27.responsive(),
+            right: Dimens.d145.responsive(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  S.current.examPractice,
-                  style: AppTextStyles.study(
-                    size: Dimens.d12.responsive(),
-                    weight: FontWeight.w700,
-                    color: colors.studyHeroLabel,
+                AppMargin(
+                  bottom: Dimens.d1.responsive(),
+                  child: Text(
+                    S.current.examPractice,
+                    style: AppTextStyles.base(
+                      size: Dimens.d12.responsive(),
+                      weight: FontWeight.w700,
+                      color: colors.onPrimaryMuted,
+                    ),
                   ),
                 ),
-                AppSpacing.vertical(Dimens.d1.responsive()),
-                Text(
-                  S.current.subjectInformatics,
-                  style: AppTextStyles.study(
-                    size: Dimens.d28.responsive(),
-                    weight: FontWeight.w700,
-                    color: colors.studySurface,
+                AppMargin(
+                  bottom: Dimens.d1.responsive(),
+                  child: Text(
+                    S.current.subjectInformatics,
+                    style: AppTextStyles.base(
+                      size: Dimens.d28.responsive(),
+                      weight: FontWeight.w700,
+                      color: colors.surface,
+                    ),
                   ),
                 ),
-                AppSpacing.vertical(Dimens.d1.responsive()),
-                Text(
-                  S.current.quizSummary(
-                    QuizConstants.questionCount,
-                    QuizConstants.quizDuration.inMinutes,
-                  ),
-                  style: AppTextStyles.study(
-                    size: Dimens.d15.responsive(),
-                    color: colors.studyPrimarySoft,
+                AppMargin(
+                  bottom: Dimens.d25.responsive(),
+                  child: Text(
+                    S.current.quizSummary(
+                      QuizConstants.questionCount,
+                      QuizConstants.quizDuration.inMinutes,
+                    ),
+                    style: AppTextStyles.base(
+                      size: Dimens.d15.responsive(),
+                      color: colors.primarySoft,
+                    ),
                   ),
                 ),
-                AppSpacing.vertical(Dimens.d25.responsive()),
                 AppPill(
                   text: S.current.multipleChoice,
                   minWidth: Dimens.d133.responsive(),
-                  backgroundColor: colors.studyPrimaryDark,
-                  textColor: colors.studySurface,
+                  backgroundColor: colors.primaryDark,
+                  textColor: colors.surface,
                 ),
               ],
             ),

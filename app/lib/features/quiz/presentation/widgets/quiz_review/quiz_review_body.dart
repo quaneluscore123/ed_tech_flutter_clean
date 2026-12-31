@@ -44,23 +44,29 @@ class QuizReviewBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vertical(Dimens.d9.responsive()),
-          QuizReviewFilters(
-            attempt: attempt,
-            selectedFilter: filter,
-            onSelected: onFilterSelected,
+          AppMargin(
+            top: Dimens.d9.responsive(),
+            bottom: Dimens.d36.responsive(),
+            child: QuizReviewFilters(
+              attempt: attempt,
+              selectedFilter: filter,
+              onSelected: onFilterSelected,
+            ),
           ),
-          AppSpacing.vertical(Dimens.d36.responsive()),
           if (questionIndex == null)
             AppMessageCard(text: S.current.emptyFilter)
           else ...[
-            QuizReviewQuestionHeader(attempt: attempt, questionIndex: questionIndex),
-            AppSpacing.vertical(Dimens.d17.responsive()),
-            QuizQuestionView(
-              question: attempt.questions[questionIndex],
-              statusOf: (index) => _statusOf(questionIndex, index),
+            AppMargin(
+              bottom: Dimens.d17.responsive(),
+              child: QuizReviewQuestionHeader(attempt: attempt, questionIndex: questionIndex),
             ),
-            AppSpacing.vertical(Dimens.d32.responsive()),
+            AppMargin(
+              bottom: Dimens.d32.responsive(),
+              child: QuizQuestionView(
+                question: attempt.questions[questionIndex],
+                statusOf: (index) => _statusOf(questionIndex, index),
+              ),
+            ),
             QuizReviewLegend(attempt: attempt, questionIndex: questionIndex),
           ],
         ],

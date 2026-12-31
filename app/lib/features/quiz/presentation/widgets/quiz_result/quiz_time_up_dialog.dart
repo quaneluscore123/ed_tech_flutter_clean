@@ -17,7 +17,7 @@ class QuizTimeUpDialog extends StatelessWidget {
     final colors = AppColors.current;
 
     return Dialog(
-      backgroundColor: colors.studySurface,
+      backgroundColor: colors.surface,
       elevation: 0,
       insetPadding: EdgeInsets.symmetric(horizontal: Dimens.d26.responsive()),
       shape: RoundedRectangleBorder(
@@ -33,33 +33,39 @@ class QuizTimeUpDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: Dimens.d74.responsive(),
-              height: Dimens.d74.responsive(),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: colors.studyWarningSoft, shape: BoxShape.circle),
-              child: Assets.images.clock.svg(height: Dimens.d47.responsive()),
-            ),
-            AppSpacing.vertical(Dimens.d15.responsive()),
-            Text(
-              S.current.timeUp,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.study(
-                size: Dimens.d22.responsive(),
-                weight: FontWeight.w700,
+            AppMargin(
+              bottom: Dimens.d15.responsive(),
+              child: Container(
+                width: Dimens.d74.responsive(),
+                height: Dimens.d74.responsive(),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: colors.warningSoft, shape: BoxShape.circle),
+                child: Assets.images.clock.svg(height: Dimens.d47.responsive()),
               ),
             ),
-            AppSpacing.vertical(Dimens.d10.responsive()),
-            Text(
-              S.current.autoSubmittedSummary(attempt.answeredCount, attempt.blankCount),
-              textAlign: TextAlign.center,
-              style: AppTextStyles.study(
-                size: Dimens.d15.responsive(),
-                color: colors.studyMuted,
-                height: 1.6,
+            AppMargin(
+              bottom: Dimens.d10.responsive(),
+              child: Text(
+                S.current.timeUp,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.base(
+                  size: Dimens.d22.responsive(),
+                  weight: FontWeight.w700,
+                ),
               ),
             ),
-            AppSpacing.vertical(Dimens.d38.responsive()),
+            AppMargin(
+              bottom: Dimens.d38.responsive(),
+              child: Text(
+                S.current.autoSubmittedSummary(attempt.answeredCount, attempt.blankCount),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.base(
+                  size: Dimens.d15.responsive(),
+                  color: colors.textMuted,
+                  height: 1.6,
+                ),
+              ),
+            ),
             AppButton(text: S.current.viewResult, onPressed: onPressed.call),
           ],
         ),

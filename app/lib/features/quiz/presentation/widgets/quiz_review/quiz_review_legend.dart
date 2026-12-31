@@ -17,20 +17,20 @@ class QuizReviewLegend extends StatelessWidget {
     final answer = attempt.answers[questionIndex];
     final isWrong = attempt.statusAt(questionIndex) == QuizAnswerStatus.wrong;
 
-    return Padding(
-      padding: EdgeInsets.only(left: Dimens.d14.responsive()),
+    return AppMargin(
+      left: Dimens.d14.responsive(),
       child: Row(
         children: [
           if (answer != null && isWrong)
             Expanded(
-              child: QuizLegend(
-                color: colors.studyDanger,
+              child: AppLegend(
+                color: colors.danger,
                 text: S.current.youSelected(QuizFormat.letter(answer)),
               ),
             ),
           Expanded(
-            child: QuizLegend(
-              color: colors.studySuccess,
+            child: AppLegend(
+              color: colors.success,
               text: S.current.correctAnswerIs(
                 QuizFormat.letter(attempt.questions[questionIndex].correctIndex),
               ),

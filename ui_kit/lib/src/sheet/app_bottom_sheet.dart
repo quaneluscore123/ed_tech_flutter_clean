@@ -23,7 +23,7 @@ class AppBottomSheet extends StatelessWidget {
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
       decoration: BoxDecoration(
-        color: colors.studySurface,
+        color: colors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(Dimens.d28.responsive())),
       ),
       child: SafeArea(
@@ -32,18 +32,20 @@ class AppBottomSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppSpacing.vertical(Dimens.d12.responsive()),
-            Center(
-              child: Container(
-                width: Dimens.d44.responsive(),
-                height: Dimens.d5.responsive(),
-                decoration: ShapeDecoration(
-                  color: colors.studyTrack,
-                  shape: const StadiumBorder(),
+            AppMargin(
+              top: Dimens.d12.responsive(),
+              bottom: Dimens.d14.responsive(),
+              child: Center(
+                child: Container(
+                  width: Dimens.d44.responsive(),
+                  height: Dimens.d5.responsive(),
+                  decoration: ShapeDecoration(
+                    color: colors.track,
+                    shape: const StadiumBorder(),
+                  ),
                 ),
               ),
             ),
-            AppSpacing.vertical(Dimens.d14.responsive()),
             Padding(
               padding: EdgeInsets.only(left: horizontal, right: Dimens.d22.responsive()),
               child: Row(
@@ -51,7 +53,7 @@ class AppBottomSheet extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title,
-                      style: AppTextStyles.study(
+                      style: AppTextStyles.base(
                         size: Dimens.d22.responsive(),
                         weight: FontWeight.w700,
                       ),
@@ -70,7 +72,7 @@ class AppBottomSheet extends StatelessWidget {
                           child: AppIcon(
                             type: AppIconType.close,
                             size: Dimens.d22.responsive(),
-                            color: colors.studyMuted,
+                            color: colors.textMuted,
                           ),
                         ),
                       ),

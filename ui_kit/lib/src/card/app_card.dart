@@ -14,9 +14,9 @@ class AppCard extends StatelessWidget {
       width: double.infinity,
       padding: padding ?? EdgeInsets.all(Dimens.d18.responsive()),
       decoration: BoxDecoration(
-        color: AppColors.current.studySurface,
+        color: AppColors.current.surface,
         borderRadius: BorderRadius.circular(Dimens.d20.responsive()),
-        border: Border.all(color: AppColors.current.studyBorder),
+        border: Border.all(color: AppColors.current.border),
       ),
       child: child,
     );

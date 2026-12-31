@@ -17,14 +17,16 @@ class QuizProgressChart extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            S.current.progressByAttempt,
-            style: AppTextStyles.study(
-              size: Dimens.d17.responsive(),
-              weight: FontWeight.w700,
+          AppMargin(
+            bottom: Dimens.d5.responsive(),
+            child: Text(
+              S.current.progressByAttempt,
+              style: AppTextStyles.base(
+                size: Dimens.d17.responsive(),
+                weight: FontWeight.w700,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d5.responsive()),
           CustomPaint(
             size: Size(double.infinity, Dimens.d181.responsive()),
             painter: _QuizProgressChartPainter(
@@ -33,17 +35,17 @@ class QuizProgressChart extends StatelessWidget {
                   .toList(growable: false),
               scoreLabels: attempts.map((attempt) => '${attempt.correctCount}').toList(),
               labels: attempts.map((attempt) => S.current.attemptNumber(attempt.number)).toList(),
-              lineColor: colors.studyPrimary,
-              gridColor: colors.studyBorder,
-              pointColor: colors.studySurface,
-              axisStyle: AppTextStyles.study(
+              lineColor: colors.primary,
+              gridColor: colors.border,
+              pointColor: colors.surface,
+              axisStyle: AppTextStyles.base(
                 size: Dimens.d13.responsive(),
-                color: colors.studyMuted,
+                color: colors.textMuted,
               ),
-              scoreStyle: AppTextStyles.study(
+              scoreStyle: AppTextStyles.base(
                 size: Dimens.d14.responsive(),
                 weight: FontWeight.w700,
-                color: colors.studyPrimary,
+                color: colors.primary,
               ),
               unit: Dimens.d1.responsive(),
             ),

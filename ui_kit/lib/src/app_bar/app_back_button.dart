@@ -33,7 +33,7 @@ class AppBackButton extends StatelessWidget {
               child: AppIcon(
                 type: isClose ? AppIconType.close : AppIconType.back,
                 size: Dimens.d24.responsive(),
-                color: AppColors.current.studyInk,
+                color: AppColors.current.text,
               ),
             ),
           ),

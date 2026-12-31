@@ -20,7 +20,7 @@ class QuizPracticeFeedback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.current;
-    final color = isCorrect ? colors.studySuccess : colors.studyDanger;
+    final color = isCorrect ? colors.success : colors.danger;
 
     return Container(
       width: double.infinity,
@@ -29,27 +29,29 @@ class QuizPracticeFeedback extends StatelessWidget {
         vertical: Dimens.d10.responsive(),
       ),
       decoration: BoxDecoration(
-        color: isCorrect ? colors.studySuccessSoft : colors.studyDangerSoft,
+        color: isCorrect ? colors.successSoft : colors.dangerSoft,
         borderRadius: BorderRadius.circular(Dimens.d14.responsive()),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            isCorrect
-                ? S.current.exactly
-                : '${S.current.notCorrect} · '
-                    '${S.current.correctAnswerIs(QuizFormat.letter(correctIndex))}',
-            style: AppTextStyles.study(
-              size: Dimens.d16.responsive(),
-              weight: FontWeight.w700,
-              color: color,
+          AppMargin(
+            bottom: Dimens.d4.responsive(),
+            child: Text(
+              isCorrect
+                  ? S.current.exactly
+                  : '${S.current.notCorrect} · '
+                      '${S.current.correctAnswerIs(QuizFormat.letter(correctIndex))}',
+              style: AppTextStyles.base(
+                size: Dimens.d16.responsive(),
+                weight: FontWeight.w700,
+                color: color,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d4.responsive()),
           Text(
             S.current.originalScoreKept(attempt.correctCount, attempt.total),
-            style: AppTextStyles.study(size: Dimens.d14.responsive(), color: color),
+            style: AppTextStyles.base(size: Dimens.d14.responsive(), color: color),
           ),
         ],
       ),

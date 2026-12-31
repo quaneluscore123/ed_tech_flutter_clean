@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:resources/resources.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../../app.dart';
-
 class QuizPracticeProgress extends StatelessWidget {
   const QuizPracticeProgress({required this.position, required this.total, super.key});
 
@@ -14,29 +12,31 @@ class QuizPracticeProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                S.current.questionOfTotal(position + 1, total),
-                style: AppTextStyles.study(
-                  size: Dimens.d15.responsive(),
-                  weight: FontWeight.w700,
-                  color: AppColors.current.studyMuted,
+        AppMargin(
+          bottom: Dimens.d12.responsive(),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  S.current.questionOfTotal(position + 1, total),
+                  style: AppTextStyles.base(
+                    size: Dimens.d15.responsive(),
+                    weight: FontWeight.w700,
+                    color: AppColors.current.textMuted,
+                  ),
                 ),
               ),
-            ),
-            Text(
-              S.current.noTimeLimit,
-              style: AppTextStyles.study(
-                size: Dimens.d14.responsive(),
-                color: AppColors.current.studyPrimary,
+              Text(
+                S.current.noTimeLimit,
+                style: AppTextStyles.base(
+                  size: Dimens.d14.responsive(),
+                  color: AppColors.current.primary,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-        AppSpacing.vertical(Dimens.d12.responsive()),
-        QuizSegmentedProgress(
+        AppSegmentedProgress(
           segments: List.generate(total, (index) => index <= position),
         ),
       ],

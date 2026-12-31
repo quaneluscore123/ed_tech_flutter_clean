@@ -35,11 +35,16 @@ void main() {
     );
   }
 
-  test('creates spacing on the requested axis', () {
-    expect(AppSpacing.horizontal(8).width, 8);
-    expect(AppSpacing.horizontal(8).height, isNull);
-    expect(AppSpacing.vertical(12).height, 12);
-    expect(AppSpacing.vertical(12).width, isNull);
+  testWidgets('keeps the margin around the child', (tester) async {
+    await tester.pumpWidget(
+      const Align(
+        alignment: Alignment.topLeft,
+        child: AppMargin(left: 4, bottom: 12, child: SizedBox(width: 10, height: 10)),
+      ),
+    );
+
+    expect(tester.getSize(find.byType(AppMargin)), const Size(14, 22));
+    expect(tester.getTopLeft(find.byType(SizedBox)), const Offset(4, 0));
   });
 
   testWidgets('builds the default app bar from a title', (tester) async {
@@ -70,9 +75,9 @@ void main() {
     await pumpScaffold(tester, () => CommonAppBar(title: 'Title'));
 
     final style = SystemChrome.latestStyle;
-    expect(style?.statusBarColor, AppColors.current.studyBackground);
+    expect(style?.statusBarColor, AppColors.current.background);
     expect(style?.statusBarIconBrightness, Brightness.dark);
-    expect(style?.systemNavigationBarColor, AppColors.current.studyBackground);
+    expect(style?.systemNavigationBarColor, AppColors.current.background);
     expect(style?.systemNavigationBarIconBrightness, Brightness.dark);
   });
 }

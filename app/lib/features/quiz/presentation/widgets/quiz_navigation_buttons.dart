@@ -21,6 +21,7 @@ class QuizNavigationButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      spacing: Dimens.d13.responsive(),
       children: [
         Expanded(
           flex: _previousFlex,
@@ -30,7 +31,6 @@ class QuizNavigationButtons extends StatelessWidget {
             onPressed: onPreviousPressed,
           ),
         ),
-        AppSpacing.horizontal(Dimens.d13.responsive()),
         Expanded(
           flex: _nextFlex,
           child: AppButton(text: nextText, onPressed: onNextPressed),

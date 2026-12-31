@@ -40,10 +40,15 @@ class QuizBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          QuizProgressHeader(session: session, onQuestionListPressed: onQuestionListPressed),
-          AppSpacing.vertical(Dimens.d21.responsive()),
-          QuizQuestionHeader(session: session, onFlagPressed: onFlagPressed),
-          AppSpacing.vertical(Dimens.d13.responsive()),
+          AppMargin(
+            bottom: Dimens.d21.responsive(),
+            child:
+                QuizProgressHeader(session: session, onQuestionListPressed: onQuestionListPressed),
+          ),
+          AppMargin(
+            bottom: Dimens.d13.responsive(),
+            child: QuizQuestionHeader(session: session, onFlagPressed: onFlagPressed),
+          ),
           QuizQuestionView(
             question: session.currentQuestion,
             statusOf: (index) =>
@@ -51,8 +56,8 @@ class QuizBody extends StatelessWidget {
             onOptionPressed: onOptionPressed,
           ),
           if (session.currentAnswer != null)
-            Padding(
-              padding: EdgeInsets.only(top: Dimens.d26.responsive()),
+            AppMargin(
+              top: Dimens.d26.responsive(),
               child: Center(
                 child: AppLink(text: S.current.clearAnswer, onPressed: onClearPressed),
               ),

@@ -33,8 +33,10 @@ class StudyHomeBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SubjectHero(),
-          AppSpacing.vertical(Dimens.d18.responsive()),
+          AppMargin(
+            bottom: Dimens.d18.responsive(),
+            child: const SubjectHero(),
+          ),
           if (session != null)
             QuizResumeCard(session: session, remainingSeconds: state.remainingSeconds)
           else if (state.loadError != StudyHomeLoadError.none)
@@ -42,13 +44,15 @@ class StudyHomeBody extends StatelessWidget {
           else
             const QuizRulesCard(),
           if (recentAttempts.isNotEmpty) ...[
-            AppSpacing.vertical(Dimens.d20.responsive()),
-            AppSectionTitle(text: S.current.recentResults),
-            AppSpacing.vertical(Dimens.d12.responsive()),
+            AppMargin(
+              top: Dimens.d20.responsive(),
+              bottom: Dimens.d12.responsive(),
+              child: AppSectionTitle(text: S.current.recentResults),
+            ),
           ],
           for (final attempt in recentAttempts)
-            Padding(
-              padding: EdgeInsets.only(bottom: Dimens.d9.responsive()),
+            AppMargin(
+              bottom: Dimens.d9.responsive(),
               child: QuizAttemptTile(
                 attempt: attempt,
                 onPressed: () => onAttemptPressed(attempt),

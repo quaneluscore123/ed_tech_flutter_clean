@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:ui_kit/ui_kit.dart';
 
-class QuizStatCard extends StatelessWidget {
-  const QuizStatCard({
+import '../../ui_kit.dart';
+
+class AppStatCard extends StatelessWidget {
+  const AppStatCard({
     required this.value,
     required this.label,
     required this.color,
@@ -27,18 +28,20 @@ class QuizStatCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            '$value',
-            style: AppTextStyles.study(
-              size: Dimens.d24.responsive(),
-              weight: FontWeight.w700,
-              color: color,
+          AppMargin(
+            bottom: Dimens.d5.responsive(),
+            child: Text(
+              '$value',
+              style: AppTextStyles.base(
+                size: Dimens.d24.responsive(),
+                weight: FontWeight.w700,
+                color: color,
+              ),
             ),
           ),
-          AppSpacing.vertical(Dimens.d5.responsive()),
           Text(
             label,
-            style: AppTextStyles.study(
+            style: AppTextStyles.base(
               size: Dimens.d13.responsive(),
               weight: FontWeight.w700,
               color: color,

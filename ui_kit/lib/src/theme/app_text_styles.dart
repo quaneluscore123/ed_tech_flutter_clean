@@ -37,7 +37,7 @@ class AppTextStyles {
         color: AppColors.current.secondaryTextColor,
       ));
 
-  static TextStyle study({
+  static TextStyle base({
     required double size,
     FontWeight weight = FontWeight.w400,
     Color? color,
@@ -47,7 +47,7 @@ class AppTextStyles {
         fontFamily: FontFamily.inter,
         fontSize: size,
         fontWeight: weight,
-        color: color ?? AppColors.current.studyInk,
+        color: color ?? AppColors.current.text,
         height: height,
         letterSpacing: 0,
       );

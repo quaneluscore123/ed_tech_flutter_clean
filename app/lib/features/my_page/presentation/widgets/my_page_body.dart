@@ -32,15 +32,17 @@ class MyPageBody extends StatelessWidget {
                 onChanged: onDarkThemeChanged,
               ),
             ),
-            BlocBuilder<AppBloc, AppState>(
-              buildWhen: (previous, current) => previous.languageCode != current.languageCode,
-              builder: (_, state) => MyPageSwitchTile(
-                title: S.current.japanese,
-                value: state.languageCode == LanguageCode.ja,
-                onChanged: onJapaneseChanged,
+            AppMargin(
+              bottom: Dimens.d15.responsive(),
+              child: BlocBuilder<AppBloc, AppState>(
+                buildWhen: (previous, current) => previous.languageCode != current.languageCode,
+                builder: (_, state) => MyPageSwitchTile(
+                  title: S.current.japanese,
+                  value: state.languageCode == LanguageCode.ja,
+                  onChanged: onJapaneseChanged,
+                ),
               ),
             ),
-            AppSpacing.vertical(Dimens.d15.responsive()),
             CommonElevatedButton(text: S.current.logout, onPressed: onLogoutPressed),
           ],
         ),

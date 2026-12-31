@@ -26,20 +26,24 @@ class LoginBody extends StatelessWidget {
         padding: EdgeInsets.all(Dimens.d16.responsive()),
         child: Column(
           children: [
-            AppTextField(
-              title: S.current.email,
-              hintText: S.current.email,
-              onChanged: onEmailChanged,
-              keyboardType: TextInputType.emailAddress,
+            AppMargin(
+              bottom: Dimens.d24.responsive(),
+              child: AppTextField(
+                title: S.current.email,
+                hintText: S.current.email,
+                onChanged: onEmailChanged,
+                keyboardType: TextInputType.emailAddress,
+              ),
             ),
-            AppSpacing.vertical(Dimens.d24.responsive()),
-            AppTextField(
-              title: S.current.password,
-              hintText: S.current.password,
-              onChanged: onPasswordChanged,
-              keyboardType: TextInputType.visiblePassword,
+            AppMargin(
+              bottom: Dimens.d15.responsive(),
+              child: AppTextField(
+                title: S.current.password,
+                hintText: S.current.password,
+                onChanged: onPasswordChanged,
+                keyboardType: TextInputType.visiblePassword,
+              ),
             ),
-            AppSpacing.vertical(Dimens.d15.responsive()),
             BlocBuilder<LoginBloc, LoginState>(
               buildWhen: (previous, current) => previous.onPageError != current.onPageError,
               builder: (_, state) => Text(
@@ -47,15 +51,17 @@ class LoginBody extends StatelessWidget {
                 style: AppTextStyles.s14w400Secondary(),
               ),
             ),
-            BlocBuilder<LoginBloc, LoginState>(
-              buildWhen: (previous, current) =>
-                  previous.isLoginButtonEnabled != current.isLoginButtonEnabled,
-              builder: (_, state) => CommonElevatedButton(
-                text: S.current.login,
-                onPressed: state.isLoginButtonEnabled ? onLoginPressed : null,
+            AppMargin(
+              bottom: Dimens.d15.responsive(),
+              child: BlocBuilder<LoginBloc, LoginState>(
+                buildWhen: (previous, current) =>
+                    previous.isLoginButtonEnabled != current.isLoginButtonEnabled,
+                builder: (_, state) => CommonElevatedButton(
+                  text: S.current.login,
+                  onPressed: state.isLoginButtonEnabled ? onLoginPressed : null,
+                ),
               ),
             ),
-            AppSpacing.vertical(Dimens.d15.responsive()),
             CommonElevatedButton(text: S.current.fakeLogin, onPressed: onFakeLoginPressed),
           ],
         ),

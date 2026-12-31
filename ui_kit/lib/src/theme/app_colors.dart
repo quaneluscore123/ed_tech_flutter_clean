@@ -11,38 +11,38 @@ class AppColors {
     required this.primaryTextColor,
     required this.secondaryTextColor,
     required this.primaryGradient,
-    this.studyBackground = const Color(0xFFF5F6FC),
-    this.studySurface = const Color(0xFFFFFFFF),
-    this.studyPrimary = const Color(0xFF5144CE),
-    this.studyPrimaryDark = const Color(0xFF4034AD),
-    this.studyPrimarySoft = const Color(0xFFEFEDFF),
-    this.studyInk = const Color(0xFF172443),
-    this.studyMuted = const Color(0xFF5E6A85),
-    this.studyBorder = const Color(0xFFE5E8F2),
-    this.studyTrack = const Color(0xFFDFE4F0),
-    this.studyDisabled = const Color(0xFFE2E5EF),
-    this.studyDisabledSoft = const Color(0xFFE8EAF2),
-    this.studyDisabledText = const Color(0xFF868D9F),
-    this.studyRadio = const Color(0xFFC4C9D8),
-    this.studySuccess = const Color(0xFF09765D),
-    this.studySuccessSoft = const Color(0xFFDEF7EE),
-    this.studyDanger = const Color(0xFFBF3447),
-    this.studyDangerSoft = const Color(0xFFFFE9EC),
-    this.studyWarning = const Color(0xFF965211),
-    this.studyWarningSoft = const Color(0xFFFFF0CD),
-    this.studyFlag = const Color(0xFFFFBE49),
-    this.studyHeroLabel = const Color(0xFFDCD9FF),
-    this.studyResultHero = const Color(0xFF292660),
-    this.studyRing = const Color(0xFF85E5C4),
-    this.studyRingTrack = const Color(0xFF524D87),
-    this.studyBarrier = const Color(0x80172443),
+    this.background = const Color(0xFFF5F6FC),
+    this.surface = const Color(0xFFFFFFFF),
+    this.primary = const Color(0xFF5144CE),
+    this.primaryDark = const Color(0xFF4034AD),
+    this.primarySoft = const Color(0xFFEFEDFF),
+    this.text = const Color(0xFF172443),
+    this.textMuted = const Color(0xFF5E6A85),
+    this.border = const Color(0xFFE5E8F2),
+    this.track = const Color(0xFFDFE4F0),
+    this.disabled = const Color(0xFFE2E5EF),
+    this.disabledSoft = const Color(0xFFE8EAF2),
+    this.disabledText = const Color(0xFF868D9F),
+    this.outline = const Color(0xFFC4C9D8),
+    this.success = const Color(0xFF09765D),
+    this.successSoft = const Color(0xFFDEF7EE),
+    this.danger = const Color(0xFFBF3447),
+    this.dangerSoft = const Color(0xFFFFE9EC),
+    this.warning = const Color(0xFF965211),
+    this.warningSoft = const Color(0xFFFFF0CD),
+    this.highlight = const Color(0xFFFFBE49),
+    this.onPrimaryMuted = const Color(0xFFDCD9FF),
+    this.primaryDeep = const Color(0xFF292660),
+    this.accent = const Color(0xFF85E5C4),
+    this.accentTrack = const Color(0xFF524D87),
+    this.barrier = const Color(0x80172443),
   });
 
   static late AppColors current;
 
-  SystemUiOverlayStyle get studySystemUiOverlayStyle => SystemUiOverlayStyle.dark.copyWith(
-        statusBarColor: studyBackground,
-        systemNavigationBarColor: studyBackground,
+  SystemUiOverlayStyle get systemUiOverlayStyle => SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: background,
+        systemNavigationBarColor: background,
         systemNavigationBarIconBrightness: Brightness.dark,
       );
 
@@ -50,31 +50,31 @@ class AppColors {
   final Color secondaryColor;
   final Color primaryTextColor;
   final Color secondaryTextColor;
-  final Color studyBackground;
-  final Color studySurface;
-  final Color studyPrimary;
-  final Color studyPrimaryDark;
-  final Color studyPrimarySoft;
-  final Color studyInk;
-  final Color studyMuted;
-  final Color studyBorder;
-  final Color studyTrack;
-  final Color studyDisabled;
-  final Color studyDisabledSoft;
-  final Color studyDisabledText;
-  final Color studyRadio;
-  final Color studySuccess;
-  final Color studySuccessSoft;
-  final Color studyDanger;
-  final Color studyDangerSoft;
-  final Color studyWarning;
-  final Color studyWarningSoft;
-  final Color studyFlag;
-  final Color studyHeroLabel;
-  final Color studyResultHero;
-  final Color studyRing;
-  final Color studyRingTrack;
-  final Color studyBarrier;
+  final Color background;
+  final Color surface;
+  final Color primary;
+  final Color primaryDark;
+  final Color primarySoft;
+  final Color text;
+  final Color textMuted;
+  final Color border;
+  final Color track;
+  final Color disabled;
+  final Color disabledSoft;
+  final Color disabledText;
+  final Color outline;
+  final Color success;
+  final Color successSoft;
+  final Color danger;
+  final Color dangerSoft;
+  final Color warning;
+  final Color warningSoft;
+  final Color highlight;
+  final Color onPrimaryMuted;
+  final Color primaryDeep;
+  final Color accent;
+  final Color accentTrack;
+  final Color barrier;
 
   /// gradient
   final LinearGradient primaryGradient;
@@ -109,31 +109,31 @@ class AppColors {
     Color? primaryTextColor,
     Color? secondaryTextColor,
     LinearGradient? primaryGradient,
-    Color? studyBackground,
-    Color? studySurface,
-    Color? studyPrimary,
-    Color? studyPrimaryDark,
-    Color? studyPrimarySoft,
-    Color? studyInk,
-    Color? studyMuted,
-    Color? studyBorder,
-    Color? studyTrack,
-    Color? studyDisabled,
-    Color? studyDisabledSoft,
-    Color? studyDisabledText,
-    Color? studyRadio,
-    Color? studySuccess,
-    Color? studySuccessSoft,
-    Color? studyDanger,
-    Color? studyDangerSoft,
-    Color? studyWarning,
-    Color? studyWarningSoft,
-    Color? studyFlag,
-    Color? studyHeroLabel,
-    Color? studyResultHero,
-    Color? studyRing,
-    Color? studyRingTrack,
-    Color? studyBarrier,
+    Color? background,
+    Color? surface,
+    Color? primary,
+    Color? primaryDark,
+    Color? primarySoft,
+    Color? text,
+    Color? textMuted,
+    Color? border,
+    Color? track,
+    Color? disabled,
+    Color? disabledSoft,
+    Color? disabledText,
+    Color? outline,
+    Color? success,
+    Color? successSoft,
+    Color? danger,
+    Color? dangerSoft,
+    Color? warning,
+    Color? warningSoft,
+    Color? highlight,
+    Color? onPrimaryMuted,
+    Color? primaryDeep,
+    Color? accent,
+    Color? accentTrack,
+    Color? barrier,
   }) {
     return AppColors(
       primaryColor: primaryColor ?? this.primaryColor,
@@ -141,31 +141,31 @@ class AppColors {
       primaryTextColor: primaryTextColor ?? this.primaryTextColor,
       secondaryTextColor: secondaryTextColor ?? this.secondaryTextColor,
       primaryGradient: primaryGradient ?? this.primaryGradient,
-      studyBackground: studyBackground ?? this.studyBackground,
-      studySurface: studySurface ?? this.studySurface,
-      studyPrimary: studyPrimary ?? this.studyPrimary,
-      studyPrimaryDark: studyPrimaryDark ?? this.studyPrimaryDark,
-      studyPrimarySoft: studyPrimarySoft ?? this.studyPrimarySoft,
-      studyInk: studyInk ?? this.studyInk,
-      studyMuted: studyMuted ?? this.studyMuted,
-      studyBorder: studyBorder ?? this.studyBorder,
-      studyTrack: studyTrack ?? this.studyTrack,
-      studyDisabled: studyDisabled ?? this.studyDisabled,
-      studyDisabledSoft: studyDisabledSoft ?? this.studyDisabledSoft,
-      studyDisabledText: studyDisabledText ?? this.studyDisabledText,
-      studyRadio: studyRadio ?? this.studyRadio,
-      studySuccess: studySuccess ?? this.studySuccess,
-      studySuccessSoft: studySuccessSoft ?? this.studySuccessSoft,
-      studyDanger: studyDanger ?? this.studyDanger,
-      studyDangerSoft: studyDangerSoft ?? this.studyDangerSoft,
-      studyWarning: studyWarning ?? this.studyWarning,
-      studyWarningSoft: studyWarningSoft ?? this.studyWarningSoft,
-      studyFlag: studyFlag ?? this.studyFlag,
-      studyHeroLabel: studyHeroLabel ?? this.studyHeroLabel,
-      studyResultHero: studyResultHero ?? this.studyResultHero,
-      studyRing: studyRing ?? this.studyRing,
-      studyRingTrack: studyRingTrack ?? this.studyRingTrack,
-      studyBarrier: studyBarrier ?? this.studyBarrier,
+      background: background ?? this.background,
+      surface: surface ?? this.surface,
+      primary: primary ?? this.primary,
+      primaryDark: primaryDark ?? this.primaryDark,
+      primarySoft: primarySoft ?? this.primarySoft,
+      text: text ?? this.text,
+      textMuted: textMuted ?? this.textMuted,
+      border: border ?? this.border,
+      track: track ?? this.track,
+      disabled: disabled ?? this.disabled,
+      disabledSoft: disabledSoft ?? this.disabledSoft,
+      disabledText: disabledText ?? this.disabledText,
+      outline: outline ?? this.outline,
+      success: success ?? this.success,
+      successSoft: successSoft ?? this.successSoft,
+      danger: danger ?? this.danger,
+      dangerSoft: dangerSoft ?? this.dangerSoft,
+      warning: warning ?? this.warning,
+      warningSoft: warningSoft ?? this.warningSoft,
+      highlight: highlight ?? this.highlight,
+      onPrimaryMuted: onPrimaryMuted ?? this.onPrimaryMuted,
+      primaryDeep: primaryDeep ?? this.primaryDeep,
+      accent: accent ?? this.accent,
+      accentTrack: accentTrack ?? this.accentTrack,
+      barrier: barrier ?? this.barrier,
     );
   }
 }

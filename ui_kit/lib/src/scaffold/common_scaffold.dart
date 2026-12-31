@@ -33,7 +33,7 @@ class CommonScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scaffold = Scaffold(
-      backgroundColor: _useThemeColors ? null : AppColors.current.studyBackground,
+      backgroundColor: _useThemeColors ? null : AppColors.current.background,
       body: body,
       appBar: appBar,
       drawer: drawer,
@@ -49,7 +49,7 @@ class CommonScaffold extends StatelessWidget {
     return _useThemeColors
         ? content
         : AnnotatedRegion<SystemUiOverlayStyle>(
-            value: AppColors.current.studySystemUiOverlayStyle,
+            value: AppColors.current.systemUiOverlayStyle,
             child: content,
           );
   }

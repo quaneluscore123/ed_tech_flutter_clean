@@ -18,11 +18,9 @@ class HomeUserTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: Dimens.d8.responsive(),
-        vertical: Dimens.d4.responsive(),
-      ),
+    return AppMargin.symmetric(
+      horizontal: Dimens.d8.responsive(),
+      vertical: Dimens.d4.responsive(),
       child: ShimmerLoading(
         isLoading: isLoading,
         loadingWidget: const HomeLoadingItem(),

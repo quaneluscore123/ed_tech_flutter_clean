@@ -19,7 +19,7 @@ class QuizReviewQuestionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             S.current.questionOfTotal(questionIndex + 1, attempt.total),
-            style: AppTextStyles.study(
+            style: AppTextStyles.base(
               size: Dimens.d18.responsive(),
               weight: FontWeight.w700,
             ),
@@ -33,14 +33,14 @@ class QuizReviewQuestionHeader extends StatelessWidget {
           },
           minWidth: Dimens.d106.responsive(),
           backgroundColor: switch (status) {
-            QuizAnswerStatus.correct => colors.studySuccessSoft,
-            QuizAnswerStatus.wrong => colors.studyDangerSoft,
-            QuizAnswerStatus.blank => colors.studyDisabled,
+            QuizAnswerStatus.correct => colors.successSoft,
+            QuizAnswerStatus.wrong => colors.dangerSoft,
+            QuizAnswerStatus.blank => colors.disabled,
           },
           textColor: switch (status) {
-            QuizAnswerStatus.correct => colors.studySuccess,
-            QuizAnswerStatus.wrong => colors.studyDanger,
-            QuizAnswerStatus.blank => colors.studyMuted,
+            QuizAnswerStatus.correct => colors.success,
+            QuizAnswerStatus.wrong => colors.danger,
+            QuizAnswerStatus.blank => colors.textMuted,
           },
         ),
       ],

@@ -18,14 +18,14 @@ class QuizResultCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.current;
     final color = switch (status) {
-      QuizAnswerStatus.correct => colors.studySuccess,
-      QuizAnswerStatus.wrong => colors.studyDanger,
-      QuizAnswerStatus.blank => colors.studyMuted,
+      QuizAnswerStatus.correct => colors.success,
+      QuizAnswerStatus.wrong => colors.danger,
+      QuizAnswerStatus.blank => colors.textMuted,
     };
     final backgroundColor = switch (status) {
-      QuizAnswerStatus.correct => colors.studySuccessSoft,
-      QuizAnswerStatus.wrong => colors.studyDangerSoft,
-      QuizAnswerStatus.blank => colors.studyBackground,
+      QuizAnswerStatus.correct => colors.successSoft,
+      QuizAnswerStatus.wrong => colors.dangerSoft,
+      QuizAnswerStatus.blank => colors.background,
     };
 
     return Semantics(
@@ -36,20 +36,22 @@ class QuizResultCell extends StatelessWidget {
           decoration: BoxDecoration(
             color: backgroundColor,
             borderRadius: BorderRadius.circular(Dimens.d14.responsive()),
-            border: Border.all(color: colors.studyBorder),
+            border: Border.all(color: colors.border),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                '$number',
-                style: AppTextStyles.study(
-                  size: Dimens.d17.responsive(),
-                  weight: FontWeight.w700,
-                  color: color,
+              AppMargin(
+                bottom: Dimens.d2.responsive(),
+                child: Text(
+                  '$number',
+                  style: AppTextStyles.base(
+                    size: Dimens.d17.responsive(),
+                    weight: FontWeight.w700,
+                    color: color,
+                  ),
                 ),
               ),
-              AppSpacing.vertical(Dimens.d2.responsive()),
               SizedBox(
                 height: Dimens.d10.responsive(),
                 child: Center(child: _buildMark(color)),

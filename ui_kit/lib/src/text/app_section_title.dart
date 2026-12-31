@@ -11,7 +11,7 @@ class AppSectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: AppTextStyles.study(
+      style: AppTextStyles.base(
         size: Dimens.d19.responsive(),
         weight: FontWeight.w700,
       ),

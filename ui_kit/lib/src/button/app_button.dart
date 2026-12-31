@@ -27,12 +27,12 @@ class AppButton extends StatelessWidget {
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          backgroundColor: isPrimary ? colors.studyPrimary : colors.studyPrimarySoft,
-          foregroundColor: isPrimary ? colors.studySurface : colors.studyPrimary,
-          disabledBackgroundColor: isPrimary ? colors.studyDisabled : colors.studyDisabledSoft,
-          disabledForegroundColor: isPrimary ? colors.studyMuted : colors.studyDisabledText,
+          backgroundColor: isPrimary ? colors.primary : colors.primarySoft,
+          foregroundColor: isPrimary ? colors.surface : colors.primary,
+          disabledBackgroundColor: isPrimary ? colors.disabled : colors.disabledSoft,
+          disabledForegroundColor: isPrimary ? colors.textMuted : colors.disabledText,
           padding: EdgeInsets.symmetric(horizontal: Dimens.d8.responsive()),
-          textStyle: AppTextStyles.study(
+          textStyle: AppTextStyles.base(
             size: Dimens.d16.responsive(),
             weight: FontWeight.w700,
           ),

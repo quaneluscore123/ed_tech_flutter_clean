@@ -51,13 +51,13 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return switch (_type) {
-      _CommonAppBarType.normal => _buildStudyAppBar(context),
-      _CommonAppBarType.large => _buildStudyAppBar(context),
+      _CommonAppBarType.normal => _buildDefaultAppBar(context),
+      _CommonAppBarType.large => _buildDefaultAppBar(context),
       _CommonAppBarType.primary => _buildPrimaryAppBar(context),
     };
   }
 
-  Widget _buildStudyAppBar(BuildContext context) {
+  Widget _buildDefaultAppBar(BuildContext context) {
     final isLarge = _type == _CommonAppBarType.large;
     final horizontal = Dimens.d20.responsive();
     final bottom = isLarge ? Dimens.d8.responsive() : 0.0;
@@ -66,11 +66,11 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       toolbarHeight: preferredSize.height,
       automaticallyImplyLeading: false,
-      backgroundColor: AppColors.current.studyBackground,
+      backgroundColor: AppColors.current.background,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
-      systemOverlayStyle: AppColors.current.studySystemUiOverlayStyle,
+      systemOverlayStyle: AppColors.current.systemUiOverlayStyle,
       toolbarTextStyle: textStyle,
       titleTextStyle: textStyle,
       titleSpacing: isLarge ? horizontal : 0,
@@ -89,7 +89,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: titleWidget ??
             Text(
               title ?? '',
-              style: AppTextStyles.study(
+              style: AppTextStyles.base(
                 size: isLarge ? Dimens.d29.responsive() : Dimens.d20.responsive(),
                 weight: FontWeight.w700,
               ),

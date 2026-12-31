@@ -24,14 +24,16 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            title,
-            style: AppTextStyles.s14w400Secondary(),
+        AppMargin(
+          bottom: Dimens.d8.responsive(),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              title,
+              style: AppTextStyles.s14w400Secondary(),
+            ),
           ),
         ),
-        AppSpacing.vertical(Dimens.d8.responsive()),
         TextField(
           onTap: onTap,
           onChanged: onChanged,

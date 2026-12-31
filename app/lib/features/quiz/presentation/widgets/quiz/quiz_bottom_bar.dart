@@ -27,22 +27,24 @@ class QuizBottomBar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (isLowTime)
-          Container(
-            width: double.infinity,
-            constraints: BoxConstraints(minHeight: Dimens.d42.responsive()),
-            alignment: Alignment.center,
-            margin: EdgeInsets.only(bottom: Dimens.d20.responsive()),
-            padding: EdgeInsets.all(Dimens.d10.responsive()),
-            decoration: BoxDecoration(
-              color: colors.studyDangerSoft,
-              borderRadius: BorderRadius.circular(Dimens.d12.responsive()),
-            ),
-            child: Text(
-              S.current.lowTimeWarning,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.study(
-                size: Dimens.d14.responsive(),
-                color: colors.studyDanger,
+          AppMargin(
+            bottom: Dimens.d20.responsive(),
+            child: Container(
+              width: double.infinity,
+              constraints: BoxConstraints(minHeight: Dimens.d42.responsive()),
+              alignment: Alignment.center,
+              padding: EdgeInsets.all(Dimens.d10.responsive()),
+              decoration: BoxDecoration(
+                color: colors.dangerSoft,
+                borderRadius: BorderRadius.circular(Dimens.d12.responsive()),
+              ),
+              child: Text(
+                S.current.lowTimeWarning,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.base(
+                  size: Dimens.d14.responsive(),
+                  color: colors.danger,
+                ),
               ),
             ),
           ),

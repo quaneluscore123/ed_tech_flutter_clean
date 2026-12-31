@@ -26,7 +26,7 @@ class QuizResultBloc extends BaseBloc<QuizResultEvent, QuizResultState> {
       unawaited(navigator.showGeneralDialog(
         AppPopupInfo.quizTimeUp(event.attempt),
         barrierDismissible: false,
-        barrierColor: AppColors.current.studyBarrier,
+        barrierColor: AppColors.current.barrier,
       ));
     }
   }

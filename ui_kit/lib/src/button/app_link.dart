@@ -25,10 +25,10 @@ class AppLink extends StatelessWidget {
           padding: EdgeInsets.symmetric(vertical: Dimens.d8.responsive()),
           child: Text(
             text,
-            style: AppTextStyles.study(
+            style: AppTextStyles.base(
               size: size ?? Dimens.d14.responsive(),
               weight: FontWeight.w700,
-              color: AppColors.current.studyPrimary,
+              color: AppColors.current.primary,
             ),
           ),
         ),

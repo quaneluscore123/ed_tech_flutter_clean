@@ -112,7 +112,7 @@ class _QuizPageState extends BasePageState<QuizPage, QuizBloc> {
       isScrollControlled: true,
       useRootNavigator: true,
       backgroundColor: Colors.transparent,
-      barrierColor: AppColors.current.studyBarrier,
+      barrierColor: AppColors.current.barrier,
     );
   }
 }

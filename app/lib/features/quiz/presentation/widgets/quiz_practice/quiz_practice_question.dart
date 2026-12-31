@@ -38,24 +38,28 @@ class QuizPracticeQuestion extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppSpacing.vertical(Dimens.d8.responsive()),
-          QuizPracticeProgress(position: position, total: total),
-          AppSpacing.vertical(Dimens.d25.responsive()),
-          AppPill(
-            text: S.current.questionOfAttempt(questionIndex + 1, attempt.number),
-            minWidth: Dimens.d143.responsive(),
-            backgroundColor: AppColors.current.studyPrimarySoft,
-            textColor: AppColors.current.studyPrimary,
+          AppMargin(
+            top: Dimens.d8.responsive(),
+            bottom: Dimens.d25.responsive(),
+            child: QuizPracticeProgress(position: position, total: total),
           ),
-          AppSpacing.vertical(Dimens.d17.responsive()),
+          AppMargin(
+            bottom: Dimens.d17.responsive(),
+            child: AppPill(
+              text: S.current.questionOfAttempt(questionIndex + 1, attempt.number),
+              minWidth: Dimens.d143.responsive(),
+              backgroundColor: AppColors.current.primarySoft,
+              textColor: AppColors.current.primary,
+            ),
+          ),
           QuizQuestionView(
             question: question,
             statusOf: (index) => _statusOf(question, index),
             onOptionPressed: hasAnswer ? null : onOptionPressed,
           ),
           if (hasAnswer)
-            Padding(
-              padding: EdgeInsets.only(top: Dimens.d27.responsive()),
+            AppMargin(
+              top: Dimens.d27.responsive(),
               child: QuizPracticeFeedback(
                 attempt: attempt,
                 correctIndex: question.correctIndex,

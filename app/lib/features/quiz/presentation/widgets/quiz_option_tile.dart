@@ -24,16 +24,16 @@ class QuizOptionTile extends StatelessWidget {
     final colors = AppColors.current;
     final isIdle = status == QuizOptionStatus.idle;
     final accentColor = switch (status) {
-      QuizOptionStatus.idle => colors.studyBorder,
-      QuizOptionStatus.selected => colors.studyPrimary,
-      QuizOptionStatus.correct => colors.studySuccess,
-      QuizOptionStatus.wrong => colors.studyDanger,
+      QuizOptionStatus.idle => colors.border,
+      QuizOptionStatus.selected => colors.primary,
+      QuizOptionStatus.correct => colors.success,
+      QuizOptionStatus.wrong => colors.danger,
     };
     final backgroundColor = switch (status) {
-      QuizOptionStatus.idle => colors.studySurface,
-      QuizOptionStatus.selected => colors.studyPrimarySoft,
-      QuizOptionStatus.correct => colors.studySuccessSoft,
-      QuizOptionStatus.wrong => colors.studyDangerSoft,
+      QuizOptionStatus.idle => colors.surface,
+      QuizOptionStatus.selected => colors.primarySoft,
+      QuizOptionStatus.correct => colors.successSoft,
+      QuizOptionStatus.wrong => colors.dangerSoft,
     };
 
     return Semantics(
@@ -58,37 +58,41 @@ class QuizOptionTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: Dimens.d36.responsive(),
-                height: Dimens.d36.responsive(),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: isIdle ? colors.studyBackground : accentColor,
-                  borderRadius: BorderRadius.circular(Dimens.d10.responsive()),
-                ),
-                child: Text(
-                  QuizFormat.letter(index),
-                  style: AppTextStyles.study(
-                    size: Dimens.d16.responsive(),
-                    weight: FontWeight.w700,
-                    color: isIdle ? colors.studyMuted : colors.studySurface,
+              AppMargin(
+                right: Dimens.d15.responsive(),
+                child: Container(
+                  width: Dimens.d36.responsive(),
+                  height: Dimens.d36.responsive(),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: isIdle ? colors.background : accentColor,
+                    borderRadius: BorderRadius.circular(Dimens.d10.responsive()),
+                  ),
+                  child: Text(
+                    QuizFormat.letter(index),
+                    style: AppTextStyles.base(
+                      size: Dimens.d16.responsive(),
+                      weight: FontWeight.w700,
+                      color: isIdle ? colors.textMuted : colors.surface,
+                    ),
                   ),
                 ),
               ),
-              AppSpacing.horizontal(Dimens.d15.responsive()),
               Expanded(
                 child: Text(
                   text,
-                  style: AppTextStyles.study(
+                  style: AppTextStyles.base(
                     size: Dimens.d17.responsive(),
                     weight: FontWeight.w700,
                   ),
                 ),
               ),
-              AppSpacing.horizontal(Dimens.d12.responsive()),
-              SizedBox(
-                width: Dimens.d34.responsive(),
-                child: Center(child: _buildMark(accentColor)),
+              AppMargin(
+                left: Dimens.d12.responsive(),
+                child: SizedBox(
+                  width: Dimens.d34.responsive(),
+                  child: Center(child: _buildMark(accentColor)),
+                ),
               ),
             ],
           ),
@@ -104,7 +108,7 @@ class QuizOptionTile extends StatelessWidget {
         height: Dimens.d22.responsive(),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.current.studyRadio, width: 1.5),
+          border: Border.all(color: AppColors.current.outline, width: 1.5),
         ),
       );
     }
