@@ -53,11 +53,7 @@ class QuizRepositoryImpl implements QuizRepository {
 
   @override
   Future<void> startSession(QuizSession session) async {
-    final isSaved =
-        await _quizPreferences.saveSession(_preferenceQuizDataMapper.mapToSessionData(session));
-    if (!isSaved) {
-      throw const AppUncaughtException('Cannot save quiz session');
-    }
+    await _storeSession(session);
     _overviewSubject.add(overview.copyWith(session: session));
   }
 
@@ -68,7 +64,7 @@ class QuizRepositoryImpl implements QuizRepository {
     }
 
     _overviewSubject.add(overview.copyWith(session: session));
-    await _quizPreferences.saveSession(_preferenceQuizDataMapper.mapToSessionData(session));
+    await _storeSession(session);
   }
 
   @override
@@ -78,11 +74,23 @@ class QuizRepositoryImpl implements QuizRepository {
     }
 
     final attempts = [attempt, ...overview.attempts];
-    _overviewSubject.add(QuizOverview(attempts: attempts));
-    await _quizPreferences.saveAttempts(
+    final isSaved = await _quizPreferences.saveAttempts(
       attempts.map(_preferenceQuizDataMapper.mapToAttemptData).toList(),
     );
+    if (!isSaved) {
+      throw const AppUncaughtException('Cannot save quiz attempt');
+    }
+
+    _overviewSubject.add(QuizOverview(attempts: attempts));
     await _quizPreferences.clearSession();
+  }
+
+  Future<void> _storeSession(QuizSession session) async {
+    final isSaved =
+        await _quizPreferences.saveSession(_preferenceQuizDataMapper.mapToSessionData(session));
+    if (!isSaved) {
+      throw const AppUncaughtException('Cannot save quiz session');
+    }
   }
 
   QuizOverview _readOverview() {

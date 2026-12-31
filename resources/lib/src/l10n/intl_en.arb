@@ -126,5 +126,6 @@
   "back": "Back",
   "emptyFilter": "There are no questions in this filter.",
   "practiceFinished": "Practice finished",
-  "practiceCorrectSummary": "practice questions correct"
+  "practiceCorrectSummary": "practice questions correct",
+  "quizSaveFailed": "Your quiz could not be saved. Please try again."
 }

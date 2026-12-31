@@ -4,6 +4,7 @@ export 'src/app_bar/app_back_button.dart';
 export 'src/app_bar/common_app_bar.dart';
 export 'src/button/app_button.dart';
 export 'src/button/app_link.dart';
+export 'src/button/app_pressable.dart';
 export 'src/button/common_elevated_button.dart';
 export 'src/card/app_card.dart';
 export 'src/card/app_message_card.dart';

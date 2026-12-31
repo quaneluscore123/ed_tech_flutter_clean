@@ -126,5 +126,6 @@
   "back": "戻る",
   "emptyFilter": "該当する問題はありません。",
   "practiceFinished": "復習完了",
-  "practiceCorrectSummary": "復習問題の正解数"
+  "practiceCorrectSummary": "復習問題の正解数",
+  "quizSaveFailed": "解答を保存できませんでした。もう一度お試しください。"
 }

@@ -126,5 +126,6 @@
   "back": "Quay lại",
   "emptyFilter": "Không có câu nào trong mục này.",
   "practiceFinished": "Hoàn thành lượt luyện",
-  "practiceCorrectSummary": "câu luyện đúng"
+  "practiceCorrectSummary": "câu luyện đúng",
+  "quizSaveFailed": "Chưa lưu được bài. Vui lòng thử lại."
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:domain/domain.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:resources/resources.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../../app.dart';
@@ -105,13 +106,18 @@ class QuizBloc extends BaseBloc<QuizEvent, QuizState> {
       action: () async {
         final output = await _submitQuizUseCase.execute(const SubmitQuizInput());
         final attempt = output.attempt;
-        if (attempt != null) {
+        if (attempt == null) {
+          navigator.popUntilRoot(useRootNavigator: true);
+        } else {
           unawaited(navigator.replace(
             AppRouteInfo.quizResult(attempt, isTimeUp: output.isTimeUp),
           ));
         }
       },
-      doOnError: (_) async => emit(state.copyWith(isSubmitting: false)),
+      doOnError: (_) async {
+        emit(state.copyWith(isSubmitting: false));
+        navigator.showErrorSnackBar(S.current.quizSaveFailed);
+      },
     );
   }
 

@@ -89,6 +89,22 @@ void main() {
     await disposeQuizApp(tester);
   });
 
+  testWidgets('returns home when the session no longer exists', (tester) async {
+    final repository = await pumpQuizApp(
+      tester,
+      overview: QuizOverview(
+        session: quizSession(remaining: const Duration(minutes: 5), answers: answers),
+      ),
+    );
+    await tapText(tester, 'Tiếp tục làm bài');
+    await repository.finishSession(quizAttempt(number: 4, answers: answers, submittedAt: now));
+    await tapText(tester, 'Nộp bài');
+    await tapText(tester, 'Xác nhận nộp bài');
+    expect(find.text('Bắt đầu làm bài').hitTestable(), findsOneWidget);
+    expect(repository.overview.attempts, hasLength(1));
+    await disposeQuizApp(tester);
+  });
+
   testWidgets('submits a session that expired while the app was closed', (tester) async {
     final repository = await pumpQuizApp(
       tester,

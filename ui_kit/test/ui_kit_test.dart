@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -79,5 +80,94 @@ void main() {
     expect(style?.statusBarIconBrightness, Brightness.dark);
     expect(style?.systemNavigationBarColor, AppColors.current.background);
     expect(style?.systemNavigationBarIconBrightness, Brightness.dark);
+  });
+
+  group('AppButton', () {
+    Future<TestGesture> pumpButton(
+      WidgetTester tester, {
+      VoidCallback? onPressed,
+      bool disableAnimations = false,
+    }) async {
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(390, 844),
+          builder: (_, __) => MaterialApp(
+            home: Builder(
+              builder: (context) {
+                AppDimen.of(context);
+                AppColors.of(context);
+
+                return MediaQuery(
+                  data: MediaQuery.of(context).copyWith(disableAnimations: disableAnimations),
+                  child: Center(child: AppButton(text: 'Start', onPressed: onPressed)),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      addTearDown(mouse.removePointer);
+
+      return mouse;
+    }
+
+    double angleOf(WidgetTester tester) {
+      final transform = tester.widget<Transform>(
+        find.descendant(of: find.byType(AnimatedBuilder), matching: find.byType(Transform)).first,
+      );
+
+      return transform.transform.entry(1, 0);
+    }
+
+    Future<List<double>> hoverAngles(WidgetTester tester, TestGesture mouse) async {
+      await mouse.moveTo(tester.getCenter(find.byType(AppButton)));
+      final angles = <double>[];
+      for (var i = 0; i < 70; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        angles.add(angleOf(tester));
+      }
+
+      return angles;
+    }
+
+    testWidgets('sways smoothly to both sides on hover and settles', (tester) async {
+      final mouse = await pumpButton(tester, onPressed: () {});
+      final angles = await hoverAngles(tester, mouse);
+
+      expect(angles.any((angle) => angle > 0.01), isTrue);
+      expect(angles.any((angle) => angle < -0.01), isTrue);
+      for (var i = 1; i < angles.length; i++) {
+        expect((angles[i] - angles[i - 1]).abs(), lessThan(0.008));
+      }
+      expect(angles.last, closeTo(0, 1e-9));
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('stays still when disabled', (tester) async {
+      final mouse = await pumpButton(tester);
+      expect(await hoverAngles(tester, mouse), everyElement(0));
+    });
+
+    testWidgets('stays still when animations are off', (tester) async {
+      final mouse = await pumpButton(tester, onPressed: () {}, disableAnimations: true);
+      expect(await hoverAngles(tester, mouse), everyElement(0));
+    });
+
+    testWidgets('sinks while pressed and still handles the tap', (tester) async {
+      var pressedCount = 0;
+      await pumpButton(tester, onPressed: () => pressedCount++);
+      final top = tester.getTopLeft(find.byType(TextButton)).dy;
+
+      final touch = await tester.startGesture(tester.getCenter(find.byType(AppButton)));
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byType(TextButton)).dy, greaterThan(top));
+
+      await touch.up();
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byType(TextButton)).dy, top);
+      expect(pressedCount, 1);
+    });
   });
 }

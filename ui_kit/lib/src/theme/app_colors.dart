@@ -16,12 +16,14 @@ class AppColors {
     this.primary = const Color(0xFF5144CE),
     this.primaryDark = const Color(0xFF4034AD),
     this.primarySoft = const Color(0xFFEFEDFF),
+    this.primarySoftShadow = const Color(0xFFD3CEF8),
     this.text = const Color(0xFF172443),
     this.textMuted = const Color(0xFF5E6A85),
     this.border = const Color(0xFFE5E8F2),
     this.track = const Color(0xFFDFE4F0),
     this.disabled = const Color(0xFFE2E5EF),
     this.disabledSoft = const Color(0xFFE8EAF2),
+    this.disabledShadow = const Color(0xFFCDD2E0),
     this.disabledText = const Color(0xFF868D9F),
     this.outline = const Color(0xFFC4C9D8),
     this.success = const Color(0xFF09765D),
@@ -55,12 +57,14 @@ class AppColors {
   final Color primary;
   final Color primaryDark;
   final Color primarySoft;
+  final Color primarySoftShadow;
   final Color text;
   final Color textMuted;
   final Color border;
   final Color track;
   final Color disabled;
   final Color disabledSoft;
+  final Color disabledShadow;
   final Color disabledText;
   final Color outline;
   final Color success;
@@ -114,12 +118,14 @@ class AppColors {
     Color? primary,
     Color? primaryDark,
     Color? primarySoft,
+    Color? primarySoftShadow,
     Color? text,
     Color? textMuted,
     Color? border,
     Color? track,
     Color? disabled,
     Color? disabledSoft,
+    Color? disabledShadow,
     Color? disabledText,
     Color? outline,
     Color? success,
@@ -146,12 +152,14 @@ class AppColors {
       primary: primary ?? this.primary,
       primaryDark: primaryDark ?? this.primaryDark,
       primarySoft: primarySoft ?? this.primarySoft,
+      primarySoftShadow: primarySoftShadow ?? this.primarySoftShadow,
       text: text ?? this.text,
       textMuted: textMuted ?? this.textMuted,
       border: border ?? this.border,
       track: track ?? this.track,
       disabled: disabled ?? this.disabled,
       disabledSoft: disabledSoft ?? this.disabledSoft,
+      disabledShadow: disabledShadow ?? this.disabledShadow,
       disabledText: disabledText ?? this.disabledText,
       outline: outline ?? this.outline,
       success: success ?? this.success,

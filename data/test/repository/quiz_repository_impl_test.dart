@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class MockQuizApiService extends Mock implements QuizApiService {}
 
+class MockQuizPreferences extends Mock implements QuizPreferences {}
+
 void main() {
   final apiService = MockQuizApiService();
 
@@ -105,6 +107,53 @@ void main() {
     final restored = (await createRepository()).overview;
     expect(restored.attempts, [attempt]);
     expect(restored.session, isNull);
+  });
+
+  group('when the storage rejects a write', () {
+    final preferences = MockQuizPreferences();
+    final sessionData = PreferenceQuizDataMapper().mapToSessionData(session);
+
+    setUpAll(() => registerFallbackValue(sessionData));
+
+    setUp(() {
+      reset(preferences);
+      when(() => preferences.session).thenReturn(sessionData);
+      when(() => preferences.attempts).thenReturn([]);
+      when(() => preferences.saveAttempts(any())).thenAnswer((_) async => false);
+      when(() => preferences.saveSession(any())).thenAnswer((_) async => false);
+      when(preferences.clearSession).thenAnswer((_) async => true);
+    });
+
+    QuizRepositoryImpl createRejectedRepository() => QuizRepositoryImpl(
+          apiService,
+          preferences,
+          ApiQuizQuestionDataMapper(),
+          PreferenceQuizDataMapper(),
+        );
+
+    test('keeps the session until the attempt is stored', () async {
+      final repository = createRejectedRepository();
+
+      await expectLater(repository.finishSession(attempt), throwsA(isA<AppUncaughtException>()));
+      expect(repository.overview, QuizOverview(session: session));
+      verifyNever(preferences.clearSession);
+
+      when(() => preferences.saveAttempts(any())).thenAnswer((_) async => true);
+      await repository.finishSession(attempt);
+      expect(repository.overview, QuizOverview(attempts: [attempt]));
+      verify(preferences.clearSession).called(1);
+    });
+
+    test('reports an answer that was not stored', () async {
+      final repository = createRejectedRepository();
+      final updatedSession = session.copyWith(answers: [2]);
+
+      await expectLater(
+        repository.saveSession(updatedSession),
+        throwsA(isA<AppUncaughtException>()),
+      );
+      expect(repository.overview.session, updatedSession);
+    });
   });
 
   test('ignores a stored session that was already submitted', () async {
